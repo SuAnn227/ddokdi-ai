@@ -1,0 +1,1183 @@
+<html lang="ko"><head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>똑디 AI — 대표님의 일을 똑똑하게</title>
+  <meta name="description" content="경상남도 제조·도소매 대표님을 위한 초간편 업무 도우미 똑디 AI">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin="">
+  <link href="https://fonts.googleapis.com/css2?family=Noto+Sans+KR:wght@400;500;600;700;800&amp;display=swap" rel="stylesheet">
+  <script src="https://cdn.tailwindcss.com"></script>
+  <script src="https://unpkg.com/react@18/umd/react.production.min.js"></script>
+  <script src="https://unpkg.com/react-dom@18/umd/react-dom.production.min.js"></script>
+  <script src="https://cdn.jsdelivr.net/npm/xlsx@0.18.5/dist/xlsx.full.min.js"></script>
+
+  <script>
+    tailwind.config = {
+      darkMode: 'class',
+      theme: {
+        extend: {
+          fontFamily: { sans: ['Noto Sans KR', 'sans-serif'] },
+          animation: {
+            'fade-in': 'fadeIn 0.3s ease-in-out',
+            'slide-up': 'slideUp 0.35s ease-out',
+          },
+          keyframes: {
+            fadeIn: { '0%': { opacity: '0', transform: 'translateY(8px)' }, '100%': { opacity: '1', transform: 'translateY(0)' } },
+            slideUp: { '0%': { opacity: '0', transform: 'translateY(20px)' }, '100%': { opacity: '1', transform: 'translateY(0)' } },
+          },
+        }
+      }
+    }
+  </script>
+  <style>
+    * { -webkit-tap-highlight-color: transparent; }
+    body { font-family: 'Noto Sans KR', sans-serif; }
+    ::-webkit-scrollbar { width: 4px; height: 4px; }
+    ::-webkit-scrollbar-thumb { background: #e5e7eb; border-radius: 999px; }
+    .dark ::-webkit-scrollbar-thumb { background: #374151; }
+    .mic-pulse { animation: micPulse 1.5s ease-in-out infinite; }
+    @keyframes micPulse { 0%,100%{box-shadow:0 0 0 0 rgba(239,68,68,.4)}50%{box-shadow:0 0 0 14px rgba(239,68,68,0)} }
+    input[type=date]::-webkit-calendar-picker-indicator { cursor:pointer; opacity:.5; }
+    input[type=number]::-webkit-inner-spin-button,
+    input[type=number]::-webkit-outer-spin-button { -webkit-appearance:none; margin:0; }
+    .dark input[type=date]::-webkit-calendar-picker-indicator { filter: invert(1); }
+  </style>
+<style>*, ::before, ::after{--tw-border-spacing-x:0;--tw-border-spacing-y:0;--tw-translate-x:0;--tw-translate-y:0;--tw-rotate:0;--tw-skew-x:0;--tw-skew-y:0;--tw-scale-x:1;--tw-scale-y:1;--tw-pan-x: ;--tw-pan-y: ;--tw-pinch-zoom: ;--tw-scroll-snap-strictness:proximity;--tw-gradient-from-position: ;--tw-gradient-via-position: ;--tw-gradient-to-position: ;--tw-ordinal: ;--tw-slashed-zero: ;--tw-numeric-figure: ;--tw-numeric-spacing: ;--tw-numeric-fraction: ;--tw-ring-inset: ;--tw-ring-offset-width:0px;--tw-ring-offset-color:#fff;--tw-ring-color:rgb(59 130 246 / 0.5);--tw-ring-offset-shadow:0 0 #0000;--tw-ring-shadow:0 0 #0000;--tw-shadow:0 0 #0000;--tw-shadow-colored:0 0 #0000;--tw-blur: ;--tw-brightness: ;--tw-contrast: ;--tw-grayscale: ;--tw-hue-rotate: ;--tw-invert: ;--tw-saturate: ;--tw-sepia: ;--tw-drop-shadow: ;--tw-backdrop-blur: ;--tw-backdrop-brightness: ;--tw-backdrop-contrast: ;--tw-backdrop-grayscale: ;--tw-backdrop-hue-rotate: ;--tw-backdrop-invert: ;--tw-backdrop-opacity: ;--tw-backdrop-saturate: ;--tw-backdrop-sepia: ;--tw-contain-size: ;--tw-contain-layout: ;--tw-contain-paint: ;--tw-contain-style: }::backdrop{--tw-border-spacing-x:0;--tw-border-spacing-y:0;--tw-translate-x:0;--tw-translate-y:0;--tw-rotate:0;--tw-skew-x:0;--tw-skew-y:0;--tw-scale-x:1;--tw-scale-y:1;--tw-pan-x: ;--tw-pan-y: ;--tw-pinch-zoom: ;--tw-scroll-snap-strictness:proximity;--tw-gradient-from-position: ;--tw-gradient-via-position: ;--tw-gradient-to-position: ;--tw-ordinal: ;--tw-slashed-zero: ;--tw-numeric-figure: ;--tw-numeric-spacing: ;--tw-numeric-fraction: ;--tw-ring-inset: ;--tw-ring-offset-width:0px;--tw-ring-offset-color:#fff;--tw-ring-color:rgb(59 130 246 / 0.5);--tw-ring-offset-shadow:0 0 #0000;--tw-ring-shadow:0 0 #0000;--tw-shadow:0 0 #0000;--tw-shadow-colored:0 0 #0000;--tw-blur: ;--tw-brightness: ;--tw-contrast: ;--tw-grayscale: ;--tw-hue-rotate: ;--tw-invert: ;--tw-saturate: ;--tw-sepia: ;--tw-drop-shadow: ;--tw-backdrop-blur: ;--tw-backdrop-brightness: ;--tw-backdrop-contrast: ;--tw-backdrop-grayscale: ;--tw-backdrop-hue-rotate: ;--tw-backdrop-invert: ;--tw-backdrop-opacity: ;--tw-backdrop-saturate: ;--tw-backdrop-sepia: ;--tw-contain-size: ;--tw-contain-layout: ;--tw-contain-paint: ;--tw-contain-style: }/* ! tailwindcss v3.4.17 | MIT License | https://tailwindcss.com */*,::after,::before{box-sizing:border-box;border-width:0;border-style:solid;border-color:#e5e7eb}::after,::before{--tw-content:''}:host,html{line-height:1.5;-webkit-text-size-adjust:100%;-moz-tab-size:4;tab-size:4;font-family:Noto Sans KR, sans-serif;font-feature-settings:normal;font-variation-settings:normal;-webkit-tap-highlight-color:transparent}body{margin:0;line-height:inherit}hr{height:0;color:inherit;border-top-width:1px}abbr:where([title]){-webkit-text-decoration:underline dotted;text-decoration:underline dotted}h1,h2,h3,h4,h5,h6{font-size:inherit;font-weight:inherit}a{color:inherit;text-decoration:inherit}b,strong{font-weight:bolder}code,kbd,pre,samp{font-family:ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, "Liberation Mono", "Courier New", monospace;font-feature-settings:normal;font-variation-settings:normal;font-size:1em}small{font-size:80%}sub,sup{font-size:75%;line-height:0;position:relative;vertical-align:baseline}sub{bottom:-.25em}sup{top:-.5em}table{text-indent:0;border-color:inherit;border-collapse:collapse}button,input,optgroup,select,textarea{font-family:inherit;font-feature-settings:inherit;font-variation-settings:inherit;font-size:100%;font-weight:inherit;line-height:inherit;letter-spacing:inherit;color:inherit;margin:0;padding:0}button,select{text-transform:none}button,input:where([type=button]),input:where([type=reset]),input:where([type=submit]){-webkit-appearance:button;background-color:transparent;background-image:none}:-moz-focusring{outline:auto}:-moz-ui-invalid{box-shadow:none}progress{vertical-align:baseline}::-webkit-inner-spin-button,::-webkit-outer-spin-button{height:auto}[type=search]{-webkit-appearance:textfield;outline-offset:-2px}::-webkit-search-decoration{-webkit-appearance:none}::-webkit-file-upload-button{-webkit-appearance:button;font:inherit}summary{display:list-item}blockquote,dd,dl,figure,h1,h2,h3,h4,h5,h6,hr,p,pre{margin:0}fieldset{margin:0;padding:0}legend{padding:0}menu,ol,ul{list-style:none;margin:0;padding:0}dialog{padding:0}textarea{resize:vertical}input::placeholder,textarea::placeholder{opacity:1;color:#9ca3af}[role=button],button{cursor:pointer}:disabled{cursor:default}audio,canvas,embed,iframe,img,object,svg,video{display:block;vertical-align:middle}img,video{max-width:100%;height:auto}[hidden]:where(:not([hidden=until-found])){display:none}.absolute{position:absolute}.relative{position:relative}.sticky{position:sticky}.right-1\.5{right:0.375rem}.top-0{top:0px}.top-1\.5{top:0.375rem}.z-50{z-index:50}.mx-auto{margin-left:auto;margin-right:auto}.mt-0\.5{margin-top:0.125rem}.mt-1{margin-top:0.25rem}.mt-auto{margin-top:auto}.flex{display:flex}.grid{display:grid}.hidden{display:none}.h-12{height:3rem}.h-16{height:4rem}.h-2{height:0.5rem}.h-3{height:0.75rem}.h-3\.5{height:0.875rem}.h-4{height:1rem}.h-5{height:1.25rem}.h-6{height:1.5rem}.h-9{height:2.25rem}.min-h-screen{min-height:100vh}.w-12{width:3rem}.w-2{width:0.5rem}.w-3{width:0.75rem}.w-3\.5{width:0.875rem}.w-4{width:1rem}.w-5{width:1.25rem}.w-6{width:1.5rem}.w-9{width:2.25rem}.w-full{width:100%}.min-w-\[80px\]{min-width:80px}.max-w-2xl{max-width:42rem}.max-w-screen-xl{max-width:1280px}.flex-1{flex:1 1 0%}@keyframes fadeIn{0%{opacity:0;transform:translateY(8px)}100%{opacity:1;transform:translateY(0)}}.animate-fade-in{animation:fadeIn 0.3s ease-in-out}.cursor-pointer{cursor:pointer}.grid-cols-1{grid-template-columns:repeat(1, minmax(0, 1fr))}.grid-cols-2{grid-template-columns:repeat(2, minmax(0, 1fr))}.flex-col{flex-direction:column}.items-center{align-items:center}.justify-end{justify-content:flex-end}.justify-center{justify-content:center}.justify-between{justify-content:space-between}.gap-1{gap:0.25rem}.gap-1\.5{gap:0.375rem}.gap-2{gap:0.5rem}.gap-2\.5{gap:0.625rem}.gap-3{gap:0.75rem}.space-y-4 > :not([hidden]) ~ :not([hidden]){--tw-space-y-reverse:0;margin-top:calc(1rem * calc(1 - var(--tw-space-y-reverse)));margin-bottom:calc(1rem * var(--tw-space-y-reverse))}.divide-x > :not([hidden]) ~ :not([hidden]){--tw-divide-x-reverse:0;border-right-width:calc(1px * var(--tw-divide-x-reverse));border-left-width:calc(1px * calc(1 - var(--tw-divide-x-reverse)))}.divide-y > :not([hidden]) ~ :not([hidden]){--tw-divide-y-reverse:0;border-top-width:calc(1px * calc(1 - var(--tw-divide-y-reverse)));border-bottom-width:calc(1px * var(--tw-divide-y-reverse))}.divide-gray-100 > :not([hidden]) ~ :not([hidden]){--tw-divide-opacity:1;border-color:rgb(243 244 246 / var(--tw-divide-opacity, 1))}.overflow-hidden{overflow:hidden}.rounded-2xl{border-radius:1rem}.rounded-full{border-radius:9999px}.rounded-xl{border-radius:0.75rem}.border{border-width:1px}.border-b{border-bottom-width:1px}.border-t{border-top-width:1px}.border-gray-100{--tw-border-opacity:1;border-color:rgb(243 244 246 / var(--tw-border-opacity, 1))}.border-gray-200{--tw-border-opacity:1;border-color:rgb(229 231 235 / var(--tw-border-opacity, 1))}.border-gray-50{--tw-border-opacity:1;border-color:rgb(249 250 251 / var(--tw-border-opacity, 1))}.bg-gray-50{--tw-bg-opacity:1;background-color:rgb(249 250 251 / var(--tw-bg-opacity, 1))}.bg-amber-400{--tw-bg-opacity:1;background-color:rgb(251 191 36 / var(--tw-bg-opacity, 1))}.bg-amber-50{--tw-bg-opacity:1;background-color:rgb(255 251 235 / var(--tw-bg-opacity, 1))}.bg-emerald-50{--tw-bg-opacity:1;background-color:rgb(236 253 245 / var(--tw-bg-opacity, 1))}.bg-gray-100{--tw-bg-opacity:1;background-color:rgb(243 244 246 / var(--tw-bg-opacity, 1))}.bg-indigo-50{--tw-bg-opacity:1;background-color:rgb(238 242 255 / var(--tw-bg-opacity, 1))}.bg-white{--tw-bg-opacity:1;background-color:rgb(255 255 255 / var(--tw-bg-opacity, 1))}.p-2{padding:0.5rem}.p-2\.5{padding:0.625rem}.p-4{padding:1rem}.p-5{padding:1.25rem}.px-2{padding-left:0.5rem;padding-right:0.5rem}.px-3{padding-left:0.75rem;padding-right:0.75rem}.px-4{padding-left:1rem;padding-right:1rem}.px-5{padding-left:1.25rem;padding-right:1.25rem}.py-0\.5{padding-top:0.125rem;padding-bottom:0.125rem}.py-1\.5{padding-top:0.375rem;padding-bottom:0.375rem}.py-3{padding-top:0.75rem;padding-bottom:0.75rem}.py-4{padding-top:1rem;padding-bottom:1rem}.py-5{padding-top:1.25rem;padding-bottom:1.25rem}.pb-28{padding-bottom:7rem}.pt-1{padding-top:0.25rem}.pt-2{padding-top:0.5rem}.text-left{text-align:left}.text-center{text-align:center}.text-2xl{font-size:1.5rem;line-height:2rem}.text-\[10px\]{font-size:10px}.text-base{font-size:1rem;line-height:1.5rem}.text-lg{font-size:1.125rem;line-height:1.75rem}.text-sm{font-size:0.875rem;line-height:1.25rem}.text-xl{font-size:1.25rem;line-height:1.75rem}.text-xs{font-size:0.75rem;line-height:1rem}.font-bold{font-weight:700}.font-medium{font-weight:500}.font-semibold{font-weight:600}.text-amber-600{--tw-text-opacity:1;color:rgb(217 119 6 / var(--tw-text-opacity, 1))}.text-emerald-600{--tw-text-opacity:1;color:rgb(5 150 105 / var(--tw-text-opacity, 1))}.text-gray-300{--tw-text-opacity:1;color:rgb(209 213 219 / var(--tw-text-opacity, 1))}.text-gray-400{--tw-text-opacity:1;color:rgb(156 163 175 / var(--tw-text-opacity, 1))}.text-gray-500{--tw-text-opacity:1;color:rgb(107 114 128 / var(--tw-text-opacity, 1))}.text-gray-800{--tw-text-opacity:1;color:rgb(31 41 55 / var(--tw-text-opacity, 1))}.text-gray-900{--tw-text-opacity:1;color:rgb(17 24 39 / var(--tw-text-opacity, 1))}.text-indigo-500{--tw-text-opacity:1;color:rgb(99 102 241 / var(--tw-text-opacity, 1))}.text-indigo-600{--tw-text-opacity:1;color:rgb(79 70 229 / var(--tw-text-opacity, 1))}.opacity-60{opacity:0.6}.opacity-70{opacity:0.7}.shadow-sm{--tw-shadow:0 1px 2px 0 rgb(0 0 0 / 0.05);--tw-shadow-colored:0 1px 2px 0 var(--tw-shadow-color);box-shadow:var(--tw-ring-offset-shadow, 0 0 #0000), var(--tw-ring-shadow, 0 0 #0000), var(--tw-shadow)}.transition-colors{transition-property:color, background-color, border-color, fill, stroke, -webkit-text-decoration-color;transition-property:color, background-color, border-color, text-decoration-color, fill, stroke;transition-property:color, background-color, border-color, text-decoration-color, fill, stroke, -webkit-text-decoration-color;transition-timing-function:cubic-bezier(0.4, 0, 0.2, 1);transition-duration:150ms}.transition-all{transition-property:all;transition-timing-function:cubic-bezier(0.4, 0, 0.2, 1);transition-duration:150ms}.duration-300{transition-duration:300ms}.hover\:bg-gray-50:hover{--tw-bg-opacity:1;background-color:rgb(249 250 251 / var(--tw-bg-opacity, 1))}.hover\:bg-indigo-100:hover{--tw-bg-opacity:1;background-color:rgb(224 231 255 / var(--tw-bg-opacity, 1))}.hover\:bg-indigo-50:hover{--tw-bg-opacity:1;background-color:rgb(238 242 255 / var(--tw-bg-opacity, 1))}.hover\:text-gray-600:hover{--tw-text-opacity:1;color:rgb(75 85 99 / var(--tw-text-opacity, 1))}.hover\:text-indigo-500:hover{--tw-text-opacity:1;color:rgb(99 102 241 / var(--tw-text-opacity, 1))}.hover\:text-indigo-600:hover{--tw-text-opacity:1;color:rgb(79 70 229 / var(--tw-text-opacity, 1))}.hover\:shadow-md:hover{--tw-shadow:0 4px 6px -1px rgb(0 0 0 / 0.1), 0 2px 4px -2px rgb(0 0 0 / 0.1);--tw-shadow-colored:0 4px 6px -1px var(--tw-shadow-color), 0 2px 4px -2px var(--tw-shadow-color);box-shadow:var(--tw-ring-offset-shadow, 0 0 #0000), var(--tw-ring-shadow, 0 0 #0000), var(--tw-shadow)}.active\:scale-\[0\.98\]:active{--tw-scale-x:0.98;--tw-scale-y:0.98;transform:translate(var(--tw-translate-x), var(--tw-translate-y)) rotate(var(--tw-rotate)) skewX(var(--tw-skew-x)) skewY(var(--tw-skew-y)) scaleX(var(--tw-scale-x)) scaleY(var(--tw-scale-y))}.active\:bg-gray-100:active{--tw-bg-opacity:1;background-color:rgb(243 244 246 / var(--tw-bg-opacity, 1))}.dark\:divide-gray-800:is(.dark *) > :not([hidden]) ~ :not([hidden]){--tw-divide-opacity:1;border-color:rgb(31 41 55 / var(--tw-divide-opacity, 1))}.dark\:border-gray-800:is(.dark *){--tw-border-opacity:1;border-color:rgb(31 41 55 / var(--tw-border-opacity, 1))}.dark\:bg-gray-950:is(.dark *){--tw-bg-opacity:1;background-color:rgb(3 7 18 / var(--tw-bg-opacity, 1))}.dark\:bg-amber-900\/20:is(.dark *){background-color:rgb(120 53 15 / 0.2)}.dark\:bg-emerald-900\/20:is(.dark *){background-color:rgb(6 78 59 / 0.2)}.dark\:bg-gray-800:is(.dark *){--tw-bg-opacity:1;background-color:rgb(31 41 55 / var(--tw-bg-opacity, 1))}.dark\:bg-gray-900:is(.dark *){--tw-bg-opacity:1;background-color:rgb(17 24 39 / var(--tw-bg-opacity, 1))}.dark\:bg-indigo-900\/30:is(.dark *){background-color:rgb(49 46 129 / 0.3)}.dark\:bg-indigo-900\/40:is(.dark *){background-color:rgb(49 46 129 / 0.4)}.dark\:text-amber-400:is(.dark *){--tw-text-opacity:1;color:rgb(251 191 36 / var(--tw-text-opacity, 1))}.dark\:text-emerald-400:is(.dark *){--tw-text-opacity:1;color:rgb(52 211 153 / var(--tw-text-opacity, 1))}.dark\:text-gray-200:is(.dark *){--tw-text-opacity:1;color:rgb(229 231 235 / var(--tw-text-opacity, 1))}.dark\:text-gray-400:is(.dark *){--tw-text-opacity:1;color:rgb(156 163 175 / var(--tw-text-opacity, 1))}.dark\:text-gray-600:is(.dark *){--tw-text-opacity:1;color:rgb(75 85 99 / var(--tw-text-opacity, 1))}.dark\:text-gray-700:is(.dark *){--tw-text-opacity:1;color:rgb(55 65 81 / var(--tw-text-opacity, 1))}.dark\:text-indigo-400:is(.dark *){--tw-text-opacity:1;color:rgb(129 140 248 / var(--tw-text-opacity, 1))}.dark\:text-white:is(.dark *){--tw-text-opacity:1;color:rgb(255 255 255 / var(--tw-text-opacity, 1))}.dark\:hover\:bg-gray-800:hover:is(.dark *){--tw-bg-opacity:1;background-color:rgb(31 41 55 / var(--tw-bg-opacity, 1))}.dark\:hover\:bg-indigo-900\/20:hover:is(.dark *){background-color:rgb(49 46 129 / 0.2)}.dark\:hover\:bg-indigo-900\/30:hover:is(.dark *){background-color:rgb(49 46 129 / 0.3)}.dark\:hover\:bg-indigo-900\/60:hover:is(.dark *){background-color:rgb(49 46 129 / 0.6)}.dark\:hover\:text-gray-400:hover:is(.dark *){--tw-text-opacity:1;color:rgb(156 163 175 / var(--tw-text-opacity, 1))}.dark\:hover\:text-indigo-400:hover:is(.dark *){--tw-text-opacity:1;color:rgb(129 140 248 / var(--tw-text-opacity, 1))}@media (min-width: 640px){.sm\:block{display:block}.sm\:grid-cols-3{grid-template-columns:repeat(3, minmax(0, 1fr))}.sm\:grid-cols-4{grid-template-columns:repeat(4, minmax(0, 1fr))}.sm\:divide-y-0 > :not([hidden]) ~ :not([hidden]){--tw-divide-y-reverse:0;border-top-width:calc(0px * calc(1 - var(--tw-divide-y-reverse)));border-bottom-width:calc(0px * var(--tw-divide-y-reverse))}}@media (min-width: 768px){.md\:p-6{padding:1.5rem}.md\:pb-8{padding-bottom:2rem}}</style><script src="https://cdn.jsdelivr.net/npm/diff-dom@5.2.1/browser/diffDOM.js"></script></head>
+<body class="bg-gray-50 dark:bg-gray-950 transition-colors duration-300">
+<div id="root"><div class="min-h-screen bg-gray-50 dark:bg-gray-950 flex flex-col transition-colors duration-300"><header class="sticky top-0 z-50 bg-white dark:bg-gray-900 border-b border-gray-100 dark:border-gray-800 shadow-sm transition-colors"><div class="flex items-center justify-between h-16 px-4 max-w-screen-xl mx-auto"><div class="flex items-center gap-2 min-w-[80px]"><button class="flex items-center justify-center w-9 h-9 rounded-xl bg-indigo-50 dark:bg-indigo-900/40 text-indigo-600 dark:text-indigo-400 hover:bg-indigo-100 dark:hover:bg-indigo-900/60 transition-colors"><svg class="w-5 h-5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M3 9l9-7 9 7v11a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2z"></path><polyline points="9 22 9 12 15 12 15 22"></polyline></svg></button></div><h1 class="text-xl font-bold text-gray-900 dark:text-white"><span><span class="text-indigo-600 dark:text-indigo-400">똑디</span><span class="text-gray-900 dark:text-white"> AI</span></span></h1><div class="flex items-center gap-1 min-w-[80px] justify-end"><button class="p-2 rounded-xl text-gray-400 dark:text-gray-400 hover:text-indigo-600 dark:hover:text-indigo-400 hover:bg-indigo-50 dark:hover:bg-indigo-900/30 transition-colors" title="다크 모드"><svg class="w-5 h-5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M21 12.79A9 9 0 1 1 11.21 3 7 7 0 0 0 21 12.79z"></path></svg></button><button class="relative p-2 rounded-xl text-gray-400 hover:text-indigo-600 dark:hover:text-indigo-400 hover:bg-indigo-50 dark:hover:bg-indigo-900/30 transition-colors"><svg class="w-5 h-5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M18 8A6 6 0 0 0 6 8c0 7-3 9-3 9h18s-3-2-3-9"></path><path d="M13.73 21a2 2 0 0 1-3.46 0"></path></svg><span class="absolute top-1.5 right-1.5 w-2 h-2 bg-amber-400 rounded-full"></span></button></div></div></header><div class="flex-1 flex flex-col overflow-hidden"><main class="flex-1 p-4 md:p-6 max-w-2xl mx-auto w-full space-y-4 pb-28 md:pb-8 animate-fade-in"><section><h2 class="text-2xl font-bold text-gray-900 dark:text-white">안녕하세요, 대표님!</h2><p class="text-gray-500 dark:text-gray-400 mt-1 text-base">어떤 일을 도와드릴까요?</p></section><section><div class="bg-white dark:bg-gray-900 rounded-2xl border border-gray-100 dark:border-gray-800 shadow-sm overflow-hidden"><div class="flex items-center justify-between px-5 py-4 border-b border-gray-50 dark:border-gray-800"><div class="flex items-center gap-2"><h3 class="font-bold text-gray-900 dark:text-white text-lg">문서 자동 작성</h3></div><span class="text-xs text-gray-400 hidden sm:block">견적서 · 발주서 · 공정이동표 · 성적서</span></div><div class="grid grid-cols-2 sm:grid-cols-4 divide-x divide-y sm:divide-y-0 divide-gray-100 dark:divide-gray-800"><button class="flex flex-col items-center justify-center py-5 px-3 gap-2.5 transition-all hover:bg-gray-50 dark:hover:bg-gray-800 active:bg-gray-100 cursor-pointer"><div class="p-2.5 rounded-xl bg-indigo-50 dark:bg-indigo-900/30 text-indigo-600 dark:text-indigo-400"><svg class="w-5 h-5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 20h9"></path><path d="M16.5 3.5a2.121 2.121 0 0 1 3 3L7 19l-4 1 1-4L16.5 3.5z"></path><path d="M2 20h4"></path></svg></div><span class="text-sm font-semibold text-gray-800 dark:text-gray-200">견적서</span><span class="text-[10px] text-indigo-500 dark:text-indigo-400 font-medium">바로 시작 →</span></button><button class="flex flex-col items-center justify-center py-5 px-3 gap-2.5 transition-all cursor-pointer opacity-60"><div class="p-2.5 rounded-xl bg-gray-100 dark:bg-gray-800 text-gray-400 dark:text-gray-600"><svg class="w-5 h-5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M9 5H7a2 2 0 0 0-2 2v12a2 2 0 0 0 2 2h10a2 2 0 0 0 2-2V7a2 2 0 0 0-2-2h-2"></path><rect x="9" y="3" width="6" height="4" rx="1"></rect><line x1="9" y1="12" x2="15" y2="12"></line><line x1="9" y1="16" x2="12" y2="16"></line></svg></div><span class="text-sm font-semibold text-gray-400 dark:text-gray-600">발주서</span><span class="text-[10px] text-gray-400">추후 제공</span></button><button class="flex flex-col items-center justify-center py-5 px-3 gap-2.5 transition-all cursor-pointer opacity-60"><div class="p-2.5 rounded-xl bg-gray-100 dark:bg-gray-800 text-gray-400 dark:text-gray-600"><svg class="w-5 h-5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><line x1="6" y1="3" x2="6" y2="15"></line><circle cx="18" cy="6" r="3"></circle><circle cx="6" cy="18" r="3"></circle><path d="M18 9a9 9 0 0 1-9 9"></path></svg></div><span class="text-sm font-semibold text-gray-400 dark:text-gray-600">공정이동표</span><span class="text-[10px] text-gray-400">추후 제공</span></button><button class="flex flex-col items-center justify-center py-5 px-3 gap-2.5 transition-all cursor-pointer opacity-60"><div class="p-2.5 rounded-xl bg-gray-100 dark:bg-gray-800 text-gray-400 dark:text-gray-600"><svg class="w-5 h-5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="8" r="6"></circle><path d="M15.477 12.89L17 22l-5-3-5 3 1.523-9.11"></path></svg></div><span class="text-sm font-semibold text-gray-400 dark:text-gray-600">성적서</span><span class="text-[10px] text-gray-400">추후 제공</span></button></div><div class="border-t border-gray-50 dark:border-gray-800 px-5 py-3"><button class="flex items-center gap-2 text-sm text-gray-400 dark:text-gray-600 hover:text-gray-600 dark:hover:text-gray-400 transition-colors"><svg class="w-4 h-4" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><line x1="12" y1="5" x2="12" y2="19"></line><line x1="5" y1="12" x2="19" y2="12"></line></svg>양식 추가<span class="text-xs text-gray-300 dark:text-gray-700">(준비 중)</span></button></div></div></section><section class="grid grid-cols-1 sm:grid-cols-3 gap-3"><button class="bg-white dark:bg-gray-900 rounded-2xl border border-gray-100 dark:border-gray-800 shadow-sm p-5 flex flex-col gap-3 text-left transition-all hover:shadow-md active:scale-[0.98] cursor-pointer"><div class="bg-indigo-50 dark:bg-indigo-900/30 w-12 h-12 rounded-xl flex items-center justify-center text-indigo-600 dark:text-indigo-400"><svg class="w-6 h-6" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="4" width="18" height="18" rx="2" ry="2"></rect><line x1="16" y1="2" x2="16" y2="6"></line><line x1="8" y1="2" x2="8" y2="6"></line><line x1="3" y1="10" x2="21" y2="10"></line></svg></div><div><h3 class="font-bold text-base text-gray-900 dark:text-white">스케줄 관리</h3><p class="text-sm text-gray-500 dark:text-gray-400 mt-0.5">소요시간 계산</p></div><div class="flex items-center justify-between mt-auto"><span class="text-xs text-emerald-600 dark:text-emerald-400 bg-emerald-50 dark:bg-emerald-900/20 font-medium px-2 py-0.5 rounded-full">소요시간 계산 ✓</span><span class="text-indigo-600 dark:text-indigo-400"><svg class="w-4 h-4" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><polyline points="9 18 15 12 9 6"></polyline></svg></span></div></button><button class="bg-white dark:bg-gray-900 rounded-2xl border border-gray-100 dark:border-gray-800 shadow-sm p-5 flex flex-col gap-3 text-left transition-all hover:shadow-md active:scale-[0.98] cursor-pointer"><div class="bg-amber-50 dark:bg-amber-900/20 w-12 h-12 rounded-xl flex items-center justify-center text-amber-600 dark:text-amber-400"><svg class="w-6 h-6" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><polyline points="23 6 13.5 15.5 8.5 10.5 1 18"></polyline><polyline points="17 6 23 6 23 12"></polyline></svg></div><div><h3 class="font-bold text-base text-gray-900 dark:text-white">인사이트 제공</h3><p class="text-sm text-gray-500 dark:text-gray-400 mt-0.5">가격 변동 예측</p></div><div class="flex items-center justify-between mt-auto"><span class="text-xs text-emerald-600 dark:text-emerald-400 bg-emerald-50 dark:bg-emerald-900/20 font-medium px-2 py-0.5 rounded-full">가격 변동 예측 ✓</span><span class="text-amber-600 dark:text-amber-400"><svg class="w-4 h-4" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><polyline points="9 18 15 12 9 6"></polyline></svg></span></div></button><button class="bg-white dark:bg-gray-900 rounded-2xl border border-gray-100 dark:border-gray-800 shadow-sm p-5 flex flex-col gap-3 text-left transition-all cursor-pointer opacity-70"><div class="bg-gray-100 dark:bg-gray-800 w-12 h-12 rounded-xl flex items-center justify-center text-gray-500 dark:text-gray-600"><svg class="w-6 h-6" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><circle cx="12" cy="12" r="1"></circle><circle cx="19" cy="12" r="1"></circle><circle cx="5" cy="12" r="1"></circle></svg></div><div><h3 class="font-bold text-base text-gray-500 dark:text-gray-600">기타 기능</h3><p class="text-sm text-gray-500 dark:text-gray-400 mt-0.5">메모, 이메일 연동</p></div><p class="text-xs text-gray-400 dark:text-gray-600 mt-auto flex items-center gap-1"><svg class="w-3 h-3" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="10"></circle><polyline points="12 6 12 12 16 14"></polyline></svg>프로토타입 단계로, 추후 제공될 기능입니다</p></button></section><p class="text-xs text-gray-300 dark:text-gray-700 text-center pt-2">똑디 AI v0.1 · 경상남도 제조·도소매 대표님을 위한 서비스</p><div class="flex justify-center pt-1"><button class="flex items-center gap-1.5 text-xs text-gray-400 dark:text-gray-600 hover:text-indigo-500 dark:hover:text-indigo-400 transition-colors px-3 py-1.5 rounded-xl hover:bg-indigo-50 dark:hover:bg-indigo-900/20 border border-gray-200 dark:border-gray-800"><svg class="w-3.5 h-3.5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"></path><polyline points="7 10 12 15 17 10"></polyline><line x1="12" y1="15" x2="12" y2="3"></line></svg>HTML 파일 다운로드</button></div></main></div></div></div>
+
+<script>
+const { useState, useEffect, useRef, useCallback } = React;
+function El(type,props,...kids){return React.createElement(type,props,...kids);}
+
+// ══════════════════════════════════════════════════
+//  유틸
+// ══════════════════════════════════════════════════
+function fmtCurrency(n){return(n||0).toLocaleString('ko-KR')+'원';}
+function fmtNum(n){return(n||0).toLocaleString('ko-KR');}
+function formatDateKo(str){
+  if(!str)return'-';
+  const d=new Date(str);
+  const days=['일','월','화','수','목','금','토'];
+  return `${d.getMonth()+1}월 ${d.getDate()}일 (${days[d.getDay()]})`;
+}
+function addWorkingDays(start,n){
+  const d=new Date(start);let added=0;
+  while(added<n){d.setDate(d.getDate()+1);if(d.getDay()!==0&&d.getDay()!==6)added++;}
+  return d;
+}
+function parseKorNum(s){
+  if(!s)return null;
+  const clean=s.replace(/,/g,'').trim();
+  if(/^\d+$/.test(clean))return parseInt(clean,10);
+  const manPart=clean.split('만');
+  if(manPart.length===2){const b=parseSimple(manPart[0])||1,a=parseSimple(manPart[1])||0;return b*10000+a;}
+  return parseSimple(clean)||null;
+}
+function parseSimple(s){
+  const map={영:0,일:1,이:2,삼:3,사:4,오:5,육:6,칠:7,팔:8,구:9,십:10,백:100,천:1000,만:10000};
+  let res=0,cur=0;
+  for(const ch of s){const v=map[ch];if(v===undefined)continue;if(v===10||v===100||v===1000){res+=(cur===0?1:cur)*v;cur=0;}else cur=cur*10+v;}
+  return res+cur;
+}
+function parseQuoteCmd(text){
+  const res={};
+  const clientM=text.match(/([가-힣a-zA-Z0-9()\s]{2,12}(?:공업|정밀|기계|산업|상사|전자|화학|금속|건설|물산|상회))\s*(?:에|한테|으로|로|을|에게)/);
+  if(clientM)res.clientName=clientM[1].trim();
+  else{const gm=text.match(/([가-힣a-zA-Z0-9]{2,8})\s*(?:에|한테)\s/);if(gm&&!/^\d+$/.test(gm[1]))res.clientName=gm[1].trim();}
+  const qm=text.match(/(\d[\d,]*|[일이삼사오육칠팔구십백천만]+)\s*(개|ea|EA|매|장)/);
+  if(qm)res.qty=parseKorNum(qm[1]);
+  const pm=text.match(/([일이삼사오육칠팔구십백천만]+)\s*원/)||text.match(/(\d[\d,]*)\s*원/)||text.match(/단가\s*[는은이가]?\s*([일이삼사오육칠팔구십백천만\d,]+)/);
+  if(pm)res.unitPrice=parseKorNum(pm[1]);
+  return res;
+}
+
+// ── localStorage 훅
+function useLS(key,init){
+  const[val,setVal]=useState(()=>{try{const v=localStorage.getItem(key);return v?JSON.parse(v):init;}catch{return init;}});
+  const set=useCallback((v)=>{setVal(prev=>{const next=typeof v==='function'?v(prev):v;localStorage.setItem(key,JSON.stringify(next));return next;});},[key]);
+  return[val,set];
+}
+
+// ── 음성인식 훅
+function useSpeech(onResult,onError){
+  const[status,setStatus]=useState('idle');
+  const[transcript,setTranscript]=useState('');
+  const recRef=useRef(null);
+  const isSupported=!!(window.SpeechRecognition||window.webkitSpeechRecognition);
+  const start=useCallback(()=>{
+    if(!isSupported){onError&&onError('Chrome 브라우저에서만 음성 인식이 가능합니다.');return;}
+    if(recRef.current)recRef.current.abort();
+    const SR=window.SpeechRecognition||window.webkitSpeechRecognition;
+    const r=new SR();
+    r.lang='ko-KR';r.continuous=false;r.interimResults=true;
+    r.onstart=()=>{setStatus('listening');setTranscript('');};
+    r.onresult=(e)=>{let fin='',inter='';for(let i=e.resultIndex;i<e.results.length;i++){if(e.results[i].isFinal)fin+=e.results[i][0].transcript;else inter+=e.results[i][0].transcript;}setTranscript(fin||inter);if(fin){setStatus('processing');onResult&&onResult(fin);}};
+    r.onerror=(e)=>{const m={['no-speech']:'말씀이 안 들렸어요. 다시 해보세요.',['not-allowed']:'마이크 권한이 필요합니다.',['audio-capture']:'마이크를 찾을 수 없어요.'};setStatus('error');onError&&onError(m[e.error]||'오류가 발생했습니다.');setTimeout(()=>setStatus('idle'),2000);};
+    r.onend=()=>{if(status==='listening')setStatus('idle');};
+    recRef.current=r;try{r.start();}catch(e){setStatus('error');}
+  },[isSupported,onResult,onError,status]);
+  const stop=useCallback(()=>{recRef.current?.stop();setStatus('idle');},[]);
+  const reset=useCallback(()=>{setTranscript('');setStatus('idle');},[]);
+  useEffect(()=>()=>recRef.current?.abort(),[]);
+  return{status,transcript,isSupported,start,stop,reset};
+}
+
+// ── 토스트 훅
+function useToast(){
+  const[show,setShow]=useState(false);
+  const trigger=()=>{setShow(true);setTimeout(()=>setShow(false),2200);};
+  const Toast=()=>show?El('div',{className:'fixed bottom-24 sm:bottom-8 left-1/2 -translate-x-1/2 z-[9999] animate-fade-in'},
+    El('div',{className:'bg-gray-800 dark:bg-gray-700 text-white text-sm font-medium rounded-2xl px-5 py-3 shadow-xl flex items-center gap-2 whitespace-nowrap'},
+      SvgIcon('clock','w-4 h-4'),'현재 준비 중인 기능입니다')):null;
+  return{trigger,Toast};
+}
+
+// ══════════════════════════════════════════════════
+//  SVG 아이콘 시스템 (lucide 스타일 통일)
+// ══════════════════════════════════════════════════
+function SvgIcon(name,cls='w-5 h-5'){
+  const paths={
+    home:El('svg',{className:cls,viewBox:'0 0 24 24',fill:'none',stroke:'currentColor',strokeWidth:2,strokeLinecap:'round',strokeLinejoin:'round'},El('path',{d:'M3 9l9-7 9 7v11a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2z'}),El('polyline',{points:'9 22 9 12 15 12 15 22'})),
+    filePen:El('svg',{className:cls,viewBox:'0 0 24 24',fill:'none',stroke:'currentColor',strokeWidth:2,strokeLinecap:'round',strokeLinejoin:'round'},El('path',{d:'M12 20h9'}),El('path',{d:'M16.5 3.5a2.121 2.121 0 0 1 3 3L7 19l-4 1 1-4L16.5 3.5z'}),El('path',{d:'M2 20h4'})),
+    clipList:El('svg',{className:cls,viewBox:'0 0 24 24',fill:'none',stroke:'currentColor',strokeWidth:2,strokeLinecap:'round',strokeLinejoin:'round'},El('path',{d:'M9 5H7a2 2 0 0 0-2 2v12a2 2 0 0 0 2 2h10a2 2 0 0 0 2-2V7a2 2 0 0 0-2-2h-2'}),El('rect',{x:9,y:3,width:6,height:4,rx:1}),El('line',{x1:9,y1:12,x2:15,y2:12}),El('line',{x1:9,y1:16,x2:12,y2:16})),
+    gitBranch:El('svg',{className:cls,viewBox:'0 0 24 24',fill:'none',stroke:'currentColor',strokeWidth:2,strokeLinecap:'round',strokeLinejoin:'round'},El('line',{x1:6,y1:3,x2:6,y2:15}),El('circle',{cx:18,cy:6,r:3}),El('circle',{cx:6,cy:18,r:3}),El('path',{d:'M18 9a9 9 0 0 1-9 9'})),
+    award:El('svg',{className:cls,viewBox:'0 0 24 24',fill:'none',stroke:'currentColor',strokeWidth:2,strokeLinecap:'round',strokeLinejoin:'round'},El('circle',{cx:12,cy:8,r:6}),El('path',{d:'M15.477 12.89L17 22l-5-3-5 3 1.523-9.11'})),
+    plus:El('svg',{className:cls,viewBox:'0 0 24 24',fill:'none',stroke:'currentColor',strokeWidth:2,strokeLinecap:'round',strokeLinejoin:'round'},El('line',{x1:12,y1:5,x2:12,y2:19}),El('line',{x1:5,y1:12,x2:19,y2:12})),
+    calendar:El('svg',{className:cls,viewBox:'0 0 24 24',fill:'none',stroke:'currentColor',strokeWidth:2,strokeLinecap:'round',strokeLinejoin:'round'},El('rect',{x:3,y:4,width:18,height:18,rx:2,ry:2}),El('line',{x1:16,y1:2,x2:16,y2:6}),El('line',{x1:8,y1:2,x2:8,y2:6}),El('line',{x1:3,y1:10,x2:21,y2:10})),
+    trendUp:El('svg',{className:cls,viewBox:'0 0 24 24',fill:'none',stroke:'currentColor',strokeWidth:2,strokeLinecap:'round',strokeLinejoin:'round'},El('polyline',{points:'23 6 13.5 15.5 8.5 10.5 1 18'}),El('polyline',{points:'17 6 23 6 23 12'})),
+    trendDown:El('svg',{className:cls,viewBox:'0 0 24 24',fill:'none',stroke:'currentColor',strokeWidth:2,strokeLinecap:'round',strokeLinejoin:'round'},El('polyline',{points:'23 18 13.5 8.5 8.5 13.5 1 6'}),El('polyline',{points:'17 18 23 18 23 12'})),
+    minus:El('svg',{className:cls,viewBox:'0 0 24 24',fill:'none',stroke:'currentColor',strokeWidth:2,strokeLinecap:'round'},El('line',{x1:5,y1:12,x2:19,y2:12})),
+    moreH:El('svg',{className:cls,viewBox:'0 0 24 24',fill:'none',stroke:'currentColor',strokeWidth:2,strokeLinecap:'round'},El('circle',{cx:12,cy:12,r:1}),El('circle',{cx:19,cy:12,r:1}),El('circle',{cx:5,cy:12,r:1})),
+    bell:El('svg',{className:cls,viewBox:'0 0 24 24',fill:'none',stroke:'currentColor',strokeWidth:2,strokeLinecap:'round',strokeLinejoin:'round'},El('path',{d:'M18 8A6 6 0 0 0 6 8c0 7-3 9-3 9h18s-3-2-3-9'}),El('path',{d:'M13.73 21a2 2 0 0 1-3.46 0'})),
+    arrowLeft:El('svg',{className:cls,viewBox:'0 0 24 24',fill:'none',stroke:'currentColor',strokeWidth:2,strokeLinecap:'round',strokeLinejoin:'round'},El('polyline',{points:'15 18 9 12 15 6'})),
+    check:El('svg',{className:cls,viewBox:'0 0 24 24',fill:'none',stroke:'currentColor',strokeWidth:2.5,strokeLinecap:'round',strokeLinejoin:'round'},El('polyline',{points:'20 6 9 17 4 12'})),
+    refresh:El('svg',{className:cls,viewBox:'0 0 24 24',fill:'none',stroke:'currentColor',strokeWidth:2,strokeLinecap:'round',strokeLinejoin:'round'},El('polyline',{points:'1 4 1 10 7 10'}),El('path',{d:'M3.51 15a9 9 0 1 0 .49-3.51'})),
+    mic:El('svg',{className:cls,viewBox:'0 0 24 24',fill:'none',stroke:'currentColor',strokeWidth:2,strokeLinecap:'round',strokeLinejoin:'round'},El('path',{d:'M12 1a3 3 0 0 0-3 3v8a3 3 0 0 0 6 0V4a3 3 0 0 0-3-3z'}),El('path',{d:'M19 10v2a7 7 0 0 1-14 0v-2'}),El('line',{x1:12,y1:19,x2:12,y2:23}),El('line',{x1:8,y1:23,x2:16,y2:23})),
+    micOff:El('svg',{className:cls,viewBox:'0 0 24 24',fill:'none',stroke:'currentColor',strokeWidth:2,strokeLinecap:'round',strokeLinejoin:'round'},El('line',{x1:1,y1:1,x2:23,y2:23}),El('path',{d:'M9 9v3a3 3 0 0 0 5.12 2.12M15 9.34V4a3 3 0 0 0-5.94-.6'}),El('path',{d:'M17 16.95A7 7 0 0 1 5 12v-2m14 0v2a7 7 0 0 1-.11 1.23'}),El('line',{x1:12,y1:19,x2:12,y2:23}),El('line',{x1:8,y1:23,x2:16,y2:23})),
+    upload:El('svg',{className:cls,viewBox:'0 0 24 24',fill:'none',stroke:'currentColor',strokeWidth:2,strokeLinecap:'round',strokeLinejoin:'round'},El('polyline',{points:'16 16 12 12 8 16'}),El('line',{x1:12,y1:12,x2:12,y2:21}),El('path',{d:'M20.39 18.39A5 5 0 0 0 18 9h-1.26A8 8 0 1 0 3 16.3'})),
+    sparkles:El('svg',{className:cls,viewBox:'0 0 24 24',fill:'none',stroke:'currentColor',strokeWidth:2,strokeLinecap:'round',strokeLinejoin:'round'},El('path',{d:'M12 2l1.68 5.17L19 9l-5.17 1.68L12 16l-1.68-5.17L5 9l5.17-1.68z'}),El('path',{d:'M19 14l.94 2.9L22 18l-2.06.9L19 22l-.94-2.9L16 18l2.06-.9z'})),
+    fileSpread:El('svg',{className:cls,viewBox:'0 0 24 24',fill:'none',stroke:'currentColor',strokeWidth:2,strokeLinecap:'round',strokeLinejoin:'round'},El('path',{d:'M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z'}),El('polyline',{points:'14 2 14 8 20 8'}),El('line',{x1:8,y1:13,x2:16,y2:13}),El('line',{x1:8,y1:17,x2:16,y2:17}),El('polyline',{points:'10 9 9 9 8 9'})),
+    clock:El('svg',{className:cls,viewBox:'0 0 24 24',fill:'none',stroke:'currentColor',strokeWidth:2,strokeLinecap:'round',strokeLinejoin:'round'},El('circle',{cx:12,cy:12,r:10}),El('polyline',{points:'12 6 12 12 16 14'})),
+    settings:El('svg',{className:cls,viewBox:'0 0 24 24',fill:'none',stroke:'currentColor',strokeWidth:2,strokeLinecap:'round',strokeLinejoin:'round'},El('circle',{cx:12,cy:12,r:3}),El('path',{d:'M19.4 15a1.65 1.65 0 0 0 .33 1.82l.06.06a2 2 0 0 1-2.83 2.83l-.06-.06a1.65 1.65 0 0 0-1.82-.33 1.65 1.65 0 0 0-1 1.51V21a2 2 0 0 1-4 0v-.09A1.65 1.65 0 0 0 9 19.4a1.65 1.65 0 0 0-1.82.33l-.06.06a2 2 0 0 1-2.83-2.83l.06-.06A1.65 1.65 0 0 0 4.68 15a1.65 1.65 0 0 0-1.51-1H3a2 2 0 0 1 0-4h.09A1.65 1.65 0 0 0 4.6 9a1.65 1.65 0 0 0-.33-1.82l-.06-.06a2 2 0 0 1 2.83-2.83l.06.06A1.65 1.65 0 0 0 9 4.68a1.65 1.65 0 0 0 1-1.51V3a2 2 0 0 1 4 0v.09a1.65 1.65 0 0 0 1 1.51 1.65 1.65 0 0 0 1.82-.33l.06-.06a2 2 0 0 1 2.83 2.83l-.06.06A1.65 1.65 0 0 0 19.4 9a1.65 1.65 0 0 0 1.51 1H21a2 2 0 0 1 0 4h-.09a1.65 1.65 0 0 0-1.51 1z'})),
+    mail:El('svg',{className:cls,viewBox:'0 0 24 24',fill:'none',stroke:'currentColor',strokeWidth:2,strokeLinecap:'round',strokeLinejoin:'round'},El('path',{d:'M4 4h16c1.1 0 2 .9 2 2v12c0 1.1-.9 2-2 2H4c-1.1 0-2-.9-2-2V6c0-1.1.9-2 2-2z'}),El('polyline',{points:'22,6 12,13 2,6'})),
+    note:El('svg',{className:cls,viewBox:'0 0 24 24',fill:'none',stroke:'currentColor',strokeWidth:2,strokeLinecap:'round',strokeLinejoin:'round'},El('path',{d:'M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z'}),El('polyline',{points:'14 2 14 8 20 8'}),El('line',{x1:16,y1:13,x2:8,y2:13}),El('line',{x1:16,y1:17,x2:8,y2:17}),El('polyline',{points:'10 9 9 9 8 9'})),
+    sun:El('svg',{className:cls,viewBox:'0 0 24 24',fill:'none',stroke:'currentColor',strokeWidth:2,strokeLinecap:'round',strokeLinejoin:'round'},El('circle',{cx:12,cy:12,r:5}),El('line',{x1:12,y1:1,x2:12,y2:3}),El('line',{x1:12,y1:21,x2:12,y2:23}),El('line',{x1:4.22,y1:4.22,x2:5.64,y2:5.64}),El('line',{x1:18.36,y1:18.36,x2:19.78,y2:19.78}),El('line',{x1:1,y1:12,x2:3,y2:12}),El('line',{x1:21,y1:12,x2:23,y2:12}),El('line',{x1:4.22,y1:19.78,x2:5.64,y2:18.36}),El('line',{x1:18.36,y1:5.64,x2:19.78,y2:4.22})),
+    moon:El('svg',{className:cls,viewBox:'0 0 24 24',fill:'none',stroke:'currentColor',strokeWidth:2,strokeLinecap:'round',strokeLinejoin:'round'},El('path',{d:'M21 12.79A9 9 0 1 1 11.21 3 7 7 0 0 0 21 12.79z'})),
+    newspaper:El('svg',{className:cls,viewBox:'0 0 24 24',fill:'none',stroke:'currentColor',strokeWidth:2,strokeLinecap:'round',strokeLinejoin:'round'},El('path',{d:'M4 22h16a2 2 0 0 0 2-2V4a2 2 0 0 0-2-2H8a2 2 0 0 0-2 2v16a2 2 0 0 0-1-1.73V4'}),El('path',{d:'M16 2v20'}),El('line',{x1:8,y1:7,x2:14,y2:7}),El('line',{x1:8,y1:12,x2:14,y2:12}),El('line',{x1:8,y1:17,x2:14,y2:17})),
+    mapPin:El('svg',{className:cls,viewBox:'0 0 24 24',fill:'none',stroke:'currentColor',strokeWidth:2,strokeLinecap:'round',strokeLinejoin:'round'},El('path',{d:'M21 10c0 7-9 13-9 13s-9-6-9-13a9 9 0 0 1 18 0z'}),El('circle',{cx:12,cy:10,r:3})),
+    tag:El('svg',{className:cls,viewBox:'0 0 24 24',fill:'none',stroke:'currentColor',strokeWidth:2,strokeLinecap:'round',strokeLinejoin:'round'},El('path',{d:'M20.59 13.41l-7.17 7.17a2 2 0 0 1-2.83 0L2 12V2h10l8.59 8.59a2 2 0 0 1 0 2.82z'}),El('line',{x1:7,y1:7,x2:7.01,y2:7})),
+    exLink:El('svg',{className:cls,viewBox:'0 0 24 24',fill:'none',stroke:'currentColor',strokeWidth:2,strokeLinecap:'round',strokeLinejoin:'round'},El('path',{d:'M18 13v6a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2h6'}),El('polyline',{points:'15 3 21 3 21 9'}),El('line',{x1:10,y1:14,x2:21,y2:3})),
+    wrench:El('svg',{className:cls,viewBox:'0 0 24 24',fill:'none',stroke:'currentColor',strokeWidth:2,strokeLinecap:'round',strokeLinejoin:'round'},El('path',{d:'M14.7 6.3a1 1 0 0 0 0 1.4l1.6 1.6a1 1 0 0 0 1.4 0l3.77-3.77a6 6 0 0 1-7.94 7.94l-6.91 6.91a2.12 2.12 0 0 1-3-3l6.91-6.91a6 6 0 0 1 7.94-7.94l-3.76 3.76z'})),
+    users:El('svg',{className:cls,viewBox:'0 0 24 24',fill:'none',stroke:'currentColor',strokeWidth:2,strokeLinecap:'round',strokeLinejoin:'round'},El('path',{d:'M17 21v-2a4 4 0 0 0-4-4H5a4 4 0 0 0-4 4v2'}),El('circle',{cx:9,cy:7,r:4}),El('path',{d:'M23 21v-2a4 4 0 0 0-3-3.87'}),El('path',{d:'M16 3.13a4 4 0 0 1 0 7.75'})),
+    package:El('svg',{className:cls,viewBox:'0 0 24 24',fill:'none',stroke:'currentColor',strokeWidth:2,strokeLinecap:'round',strokeLinejoin:'round'},El('line',{x1:16.5,y1:9.4,x2:7.5,y2:4.21}),El('path',{d:'M21 16V8a2 2 0 0 0-1-1.73l-7-4a2 2 0 0 0-2 0l-7 4A2 2 0 0 0 3 8v8a2 2 0 0 0 1 1.73l7 4a2 2 0 0 0 2 0l7-4A2 2 0 0 0 21 16z'}),El('polyline',{points:'3.27 6.96 12 12.01 20.73 6.96'}),El('line',{x1:12,y1:22.08,x2:12,y2:12})),
+    filter:El('svg',{className:cls,viewBox:'0 0 24 24',fill:'none',stroke:'currentColor',strokeWidth:2,strokeLinecap:'round',strokeLinejoin:'round'},El('polygon',{points:'22 3 2 3 10 12.46 10 19 14 21 14 12.46 22 3'})),
+    chevronRight:El('svg',{className:cls,viewBox:'0 0 24 24',fill:'none',stroke:'currentColor',strokeWidth:2,strokeLinecap:'round',strokeLinejoin:'round'},El('polyline',{points:'9 18 15 12 9 6'})),
+    alertTri:El('svg',{className:cls,viewBox:'0 0 24 24',fill:'none',stroke:'currentColor',strokeWidth:2,strokeLinecap:'round',strokeLinejoin:'round'},El('path',{d:'M10.29 3.86L1.82 18a2 2 0 0 0 1.71 3h16.94a2 2 0 0 0 1.71-3L13.71 3.86a2 2 0 0 0-3.42 0z'}),El('line',{x1:12,y1:9,x2:12,y2:13}),El('line',{x1:12,y1:17,x2:12.01,y2:17})),
+    checkCircle:El('svg',{className:cls,viewBox:'0 0 24 24',fill:'none',stroke:'currentColor',strokeWidth:2,strokeLinecap:'round',strokeLinejoin:'round'},El('path',{d:'M22 11.08V12a10 10 0 1 1-5.93-9.14'}),El('polyline',{points:'22 4 12 14.01 9 11.01'})),
+    xCircle:El('svg',{className:cls,viewBox:'0 0 24 24',fill:'none',stroke:'currentColor',strokeWidth:2,strokeLinecap:'round',strokeLinejoin:'round'},El('circle',{cx:12,cy:12,r:10}),El('line',{x1:15,y1:9,x2:9,y2:15}),El('line',{x1:9,y1:9,x2:15,y2:15})),
+    trash:El('svg',{className:cls,viewBox:'0 0 24 24',fill:'none',stroke:'currentColor',strokeWidth:2,strokeLinecap:'round',strokeLinejoin:'round'},El('polyline',{points:'3 6 5 6 21 6'}),El('path',{d:'M19 6l-1 14a2 2 0 0 1-2 2H8a2 2 0 0 1-2-2L5 6'}),El('path',{d:'M10 11v6'}),El('path',{d:'M14 11v6'}),El('path',{d:'M9 6V4a1 1 0 0 1 1-1h4a1 1 0 0 1 1 1v2'})),
+    download:El('svg',{className:cls,viewBox:'0 0 24 24',fill:'none',stroke:'currentColor',strokeWidth:2,strokeLinecap:'round',strokeLinejoin:'round'},El('path',{d:'M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4'}),El('polyline',{points:'7 10 12 15 17 10'}),El('line',{x1:12,y1:15,x2:12,y2:3})),
+    factory:El('svg',{className:cls,viewBox:'0 0 24 24',fill:'none',stroke:'currentColor',strokeWidth:2,strokeLinecap:'round',strokeLinejoin:'round'},El('path',{d:'M2 20a2 2 0 0 0 2 2h16a2 2 0 0 0 2-2V8l-7 5V8l-7 5V4a2 2 0 0 0-2-2H4a2 2 0 0 0-2 2z'}),El('path',{d:'M17 18h1'}),El('path',{d:'M12 18h1'}),El('path',{d:'M7 18h1'})),
+  };
+  return paths[name]||El('span',{className:cls},'?');
+}
+
+// ══════════════════════════════════════════════════
+//  더미 데이터
+// ══════════════════════════════════════════════════
+const PRICES=[
+  {id:'steel',name:'철근 (SD400)',unit:'톤',price:820000,change:3.2,trend:'up',pred:'다음 달 소폭 상승 예상(+2~3%). 미국 관세 영향으로 국내 수요 증가 중.',pts:[{d:'1월',p:750000},{d:'2월',p:760000},{d:'3월',p:775000},{d:'4월',p:790000},{d:'5월',p:800000},{d:'6월',p:810000},{d:'7월',p:820000},{d:'8월',p:835000,pred:true},{d:'9월',p:842000,pred:true}]},
+  {id:'alum',name:'알루미늄 판재',unit:'kg',price:3850,change:-1.5,trend:'down',pred:'보합세 유지 예상. 중국 수출 증가로 국내 공급 여유.',pts:[{d:'1월',p:4100},{d:'2월',p:4050},{d:'3월',p:4000},{d:'4월',p:3980},{d:'5월',p:3920},{d:'6월',p:3900},{d:'7월',p:3850},{d:'8월',p:3840,pred:true},{d:'9월',p:3850,pred:true}]},
+  {id:'copper',name:'구리 (전기동)',unit:'kg',price:9200,change:5.8,trend:'up',pred:'전기차 수요 증가로 상승 추세 지속. 8월 9,500원 전망.',pts:[{d:'1월',p:8200},{d:'2월',p:8400},{d:'3월',p:8600},{d:'4월',p:8750},{d:'5월',p:8900},{d:'6월',p:9000},{d:'7월',p:9200},{d:'8월',p:9400,pred:true},{d:'9월',p:9500,pred:true}]},
+  {id:'pp',name:'PP 원료 (합성수지)',unit:'kg',price:1450,change:0.3,trend:'stable',pred:'안정세 유지. 유가 변동에 주의.',pts:[{d:'1월',p:1420},{d:'2월',p:1435},{d:'3월',p:1440},{d:'4월',p:1445},{d:'5월',p:1448},{d:'6월',p:1450},{d:'7월',p:1450},{d:'8월',p:1455,pred:true},{d:'9월',p:1460,pred:true}]},
+];
+const NEWS=[
+  {id:1,title:'경남 제조업 수출 2분기 연속 증가…철강·기계 호조',src:'경남신문',date:'2025-07-15',cat:'경남 제조업'},
+  {id:2,title:'철근 가격, 3분기 연속 오름세…건설 자재업계 "원가 부담"',src:'매일경제',date:'2025-07-12',cat:'원자재'},
+  {id:3,title:'中 철강재 수출 급증…국내 중소 제조사 "가격경쟁 힘들다"',src:'한국경제',date:'2025-07-10',cat:'원자재'},
+  {id:4,title:'경남도, 중소제조업 스마트공장 구축 지원사업 공모 시작',src:'경상남도 보도자료',date:'2025-07-08',cat:'지원사업'},
+  {id:5,title:'2025년 하반기 원자재 전망…알루미늄·구리 엇갈린 행보',src:'산업일보',date:'2025-07-05',cat:'원자재'},
+];
+const YOUTUBE=[
+  {id:1,title:'2025 철강 시황 분석 | 하반기 가격 어디로?',ch:'금속산업연구소',views:'12,400',date:'2025-07-10'},
+  {id:2,title:'소규모 제조업 원가 절감 5가지 방법 (실무편)',ch:'중소기업TV',views:'8,720',date:'2025-07-01'},
+  {id:3,title:'경남 스마트공장 지원사업 신청 방법 총정리',ch:'창원산업진흥원',views:'5,310',date:'2025-06-25'},
+];
+const POLICIES=[
+  {id:1,title:'2025년 경남 중소제조업 스마트공장 보급·확산사업',dept:'경상남도 경제통상국',end:'2025-08-15',budget:'최대 5천만원',isNew:true,tags:['스마트공장','제조업','보조금']},
+  {id:2,title:'경남 소상공인 경영안정자금 2차 모집',dept:'경상남도 소상공인지원과',end:'2025-07-31',budget:'최대 3천만원(연 2.5%)',isNew:true,tags:['소상공인','대출','자금지원']},
+  {id:3,title:'2025 경남 수출바우처 지원사업 (제조업 우선)',dept:'경상남도 무역통상과',end:'2025-07-20',budget:'기업당 최대 1억원',isNew:false,tags:['수출','제조업','바우처']},
+  {id:4,title:'도내 중소기업 ESG 컨설팅 지원 (무료)',dept:'경상남도 기업지원과',end:'2025-08-30',budget:'무료 (선착순 50개사)',isNew:false,tags:['ESG','컨설팅','무료']},
+];
+const SAMPLE_QUOTE={
+  docNo:'Q-2025-087',issueDate:'2025-07-01',validUntil:'2025-07-31',clientName:'',supplierName:'(주)경남정밀',
+  rows:[
+    {id:'r1',no:1,itemName:'SUS304 플랜지',spec:'DN50 PN16',qty:0,unitPrice:0,amount:0,note:'',aiMod:false,aiFields:[]},
+    {id:'r2',no:2,itemName:'SS400 각파이프',spec:'40×40×2.3T',qty:0,unitPrice:0,amount:0,note:'',aiMod:false,aiFields:[]},
+    {id:'r3',no:3,itemName:'볼밸브',spec:'1/2인치 스테인레스',qty:0,unitPrice:0,amount:0,note:'',aiMod:false,aiFields:[]},
+    {id:'r4',no:4,itemName:'압력계',spec:'0~10 kgf/cm²',qty:0,unitPrice:0,amount:0,note:'',aiMod:false,aiFields:[]},
+    {id:'r5',no:5,itemName:'',spec:'',qty:0,unitPrice:0,amount:0,note:'',aiMod:false,aiFields:[]},
+  ],
+  totalAmount:0,vat:0,grandTotal:0,
+};
+
+// ══════════════════════════════════════════════════
+//  SVG 미니 라인차트
+// ══════════════════════════════════════════════════
+function MiniChart({pts,color='#6366f1',ht=70}){
+  const W=260,padL=32,padR=8,padT=6,padB=18;
+  const cW=W-padL-padR,cH=ht-padT-padB;
+  const prices=pts.map(p=>p.p);
+  const mn=Math.min(...prices)*0.98,mx=Math.max(...prices)*1.02;
+  const x=i=>padL+(i/(pts.length-1))*cW;
+  const y=v=>padT+cH-((v-mn)/(mx-mn))*cH;
+  const predStart=pts.findIndex(p=>p.pred);
+  const lineD=arr=>arr.map((p,i)=>`${i===0?'M':'L'}${x(pts.indexOf(p))} ${y(p.p)}`).join(' ');
+  const fillD=lineD(pts)+` L${x(pts.length-1)} ${padT+cH} L${padL} ${padT+cH}Z`;
+  const gradId='g'+color.replace(/[^a-z0-9]/gi,'');
+  return El('svg',{viewBox:`0 0 ${W} ${ht}`,style:{width:'100%',height:ht}},
+    El('defs',null,El('linearGradient',{id:gradId,x1:'0',x2:'0',y1:'0',y2:'1'},El('stop',{offset:'0%',stopColor:color,stopOpacity:'0.13'}),El('stop',{offset:'100%',stopColor:color,stopOpacity:'0.02'}))),
+    [0,0.5,1].map((t,i)=>El('line',{key:i,x1:padL,x2:W-padR,y1:padT+(1-t)*cH,y2:padT+(1-t)*cH,stroke:'#f3f4f6',strokeWidth:1})),
+    El('path',{d:fillD,fill:`url(#${gradId})`}),
+    predStart>0
+      ? El(React.Fragment,null,
+          El('path',{d:lineD(pts.slice(0,predStart+1)),fill:'none',stroke:color,strokeWidth:2,strokeLinecap:'round'}),
+          El('path',{d:[`M${x(predStart-1)} ${y(pts[predStart-1].p)}`,...pts.slice(predStart).map((p,i)=>`L${x(predStart+i)} ${y(p.p)}`)].join(' '),fill:'none',stroke:color,strokeWidth:2,strokeDasharray:'5,3',strokeLinecap:'round',opacity:'0.65'})
+        )
+      : El('path',{d:lineD(pts),fill:'none',stroke:color,strokeWidth:2,strokeLinecap:'round'}),
+    [0,Math.floor((pts.length-1)/2),pts.length-1].map(i=>El('text',{key:i,x:x(i),y:ht-3,textAnchor:'middle',fontSize:9,fill:'#9ca3af'},pts[i].d)),
+    El('text',{x:padL-3,y:padT+4,textAnchor:'end',fontSize:9,fill:'#9ca3af'},mx>=10000?`${Math.round(mx/1000)}K`:Math.round(mx)),
+    El('text',{x:padL-3,y:padT+cH+4,textAnchor:'end',fontSize:9,fill:'#9ca3af'},mn>=10000?`${Math.round(mn/1000)}K`:Math.round(mn))
+  );
+}
+
+// ══════════════════════════════════════════════════
+//  헤더
+// ══════════════════════════════════════════════════
+function Header({page,onBack,dark,onToggleDark}){
+  const titles={home:'똑디 AI',quote:'견적서 작성',schedule:'소요시간 계산',insight:'물건 가격 변동 예측',etc:'기타 기능'};
+  return El('header',{className:'sticky top-0 z-50 bg-white dark:bg-gray-900 border-b border-gray-100 dark:border-gray-800 shadow-sm transition-colors'},
+    El('div',{className:'flex items-center justify-between h-16 px-4 max-w-screen-xl mx-auto'},
+      // 왼쪽
+      El('div',{className:'flex items-center gap-2 min-w-[80px]'},
+        page!=='home'
+          ? El('button',{onClick:onBack,className:'flex items-center gap-1.5 text-gray-600 dark:text-gray-300 hover:text-indigo-600 dark:hover:text-indigo-400 transition-colors p-2 rounded-xl hover:bg-indigo-50 dark:hover:bg-indigo-900/30'},
+              SvgIcon('arrowLeft','w-5 h-5'),
+              El('span',{className:'text-sm font-medium hidden sm:inline'},'홈')
+            )
+          : El('button',{onClick:onBack,className:'flex items-center justify-center w-9 h-9 rounded-xl bg-indigo-50 dark:bg-indigo-900/40 text-indigo-600 dark:text-indigo-400 hover:bg-indigo-100 dark:hover:bg-indigo-900/60 transition-colors'},
+              SvgIcon('home','w-5 h-5')
+            )
+      ),
+      // 가운데
+      El('h1',{className:'text-xl font-bold text-gray-900 dark:text-white'},
+        page==='home'
+          ? El('span',null,El('span',{className:'text-indigo-600 dark:text-indigo-400'},'똑디'),El('span',{className:'text-gray-900 dark:text-white'},' AI'))
+          : (titles[page]||'똑디 AI')
+      ),
+      // 오른쪽
+      El('div',{className:'flex items-center gap-1 min-w-[80px] justify-end'},
+        // 다크모드 토글
+        El('button',{onClick:onToggleDark,className:'p-2 rounded-xl text-gray-400 dark:text-gray-400 hover:text-indigo-600 dark:hover:text-indigo-400 hover:bg-indigo-50 dark:hover:bg-indigo-900/30 transition-colors',title:dark?'라이트 모드':'다크 모드'},
+          dark?SvgIcon('sun','w-5 h-5'):SvgIcon('moon','w-5 h-5')
+        ),
+        El('button',{className:'relative p-2 rounded-xl text-gray-400 hover:text-indigo-600 dark:hover:text-indigo-400 hover:bg-indigo-50 dark:hover:bg-indigo-900/30 transition-colors'},
+          SvgIcon('bell','w-5 h-5'),
+          El('span',{className:'absolute top-1.5 right-1.5 w-2 h-2 bg-amber-400 rounded-full'})
+        )
+      )
+    )
+  );
+}
+
+// ══════════════════════════════════════════════════
+//  홈 페이지
+// ══════════════════════════════════════════════════
+function HomePage({onNav}){
+  const{trigger,Toast}=useToast();
+  const docItems=[
+    {id:'quote',label:'견적서',icon:'filePen',active:true},
+    {id:'order',label:'발주서',icon:'clipList',active:false},
+    {id:'process',label:'공정이동표',icon:'gitBranch',active:false},
+    {id:'report',label:'성적서',icon:'award',active:false},
+  ];
+  const cards=[
+    {id:'schedule',label:'스케줄 관리',sub:'소요시간 계산',icon:'calendar',active:true,badge:'소요시간 계산'},
+    {id:'insight',label:'인사이트 제공',sub:'가격 변동 예측',icon:'trendUp',active:true,badge:'가격 변동 예측'},
+    {id:'etc',label:'기타 기능',sub:'메모, 이메일 연동',icon:'moreH',active:false,badge:null},
+  ];
+  return El('main',{className:'flex-1 p-4 md:p-6 max-w-2xl mx-auto w-full space-y-4 pb-28 md:pb-8 animate-fade-in'},
+    El('section',null,
+      El('h2',{className:'text-2xl font-bold text-gray-900 dark:text-white'},'안녕하세요, 대표님!'),
+      El('p',{className:'text-gray-500 dark:text-gray-400 mt-1 text-base'},'어떤 일을 도와드릴까요?')
+    ),
+    // 문서 자동 작성 카드
+    El('section',null,
+      El('div',{className:'bg-white dark:bg-gray-900 rounded-2xl border border-gray-100 dark:border-gray-800 shadow-sm overflow-hidden'},
+        El('div',{className:'flex items-center justify-between px-5 py-4 border-b border-gray-50 dark:border-gray-800'},
+          El('div',{className:'flex items-center gap-2'},
+            El('h3',{className:'font-bold text-gray-900 dark:text-white text-lg'},'문서 자동 작성')
+          ),
+          El('span',{className:'text-xs text-gray-400 hidden sm:block'},'견적서 · 발주서 · 공정이동표 · 성적서')
+        ),
+        El('div',{className:'grid grid-cols-2 sm:grid-cols-4 divide-x divide-y sm:divide-y-0 divide-gray-100 dark:divide-gray-800'},
+          docItems.map(item=>El('button',{key:item.id,
+            onClick:()=>item.active?onNav(item.id):trigger(),
+            className:`flex flex-col items-center justify-center py-5 px-3 gap-2.5 transition-all ${item.active?'hover:bg-gray-50 dark:hover:bg-gray-800 active:bg-gray-100 cursor-pointer':'cursor-pointer opacity-60'}`},
+            El('div',{className:`p-2.5 rounded-xl ${item.active?'bg-indigo-50 dark:bg-indigo-900/30 text-indigo-600 dark:text-indigo-400':'bg-gray-100 dark:bg-gray-800 text-gray-400 dark:text-gray-600'}`},
+              SvgIcon(item.icon,'w-5 h-5')
+            ),
+            El('span',{className:`text-sm font-semibold ${item.active?'text-gray-800 dark:text-gray-200':'text-gray-400 dark:text-gray-600'}`},item.label),
+            item.active
+              ? El('span',{className:'text-[10px] text-indigo-500 dark:text-indigo-400 font-medium'},'바로 시작 →')
+              : El('span',{className:'text-[10px] text-gray-400'},'추후 제공')
+          ))
+        ),
+        El('div',{className:'border-t border-gray-50 dark:border-gray-800 px-5 py-3'},
+          El('button',{onClick:trigger,className:'flex items-center gap-2 text-sm text-gray-400 dark:text-gray-600 hover:text-gray-600 dark:hover:text-gray-400 transition-colors'},
+            SvgIcon('plus','w-4 h-4'),'양식 추가',El('span',{className:'text-xs text-gray-300 dark:text-gray-700'},'(준비 중)')
+          )
+        )
+      )
+    ),
+    // 하단 3카드
+    El('section',{className:'grid grid-cols-1 sm:grid-cols-3 gap-3'},
+      cards.map(c=>{
+        const colorMap={schedule:'text-indigo-600 dark:text-indigo-400',insight:'text-amber-600 dark:text-amber-400',etc:'text-gray-500 dark:text-gray-600'};
+        const bgMap={schedule:'bg-indigo-50 dark:bg-indigo-900/30',insight:'bg-amber-50 dark:bg-amber-900/20',etc:'bg-gray-100 dark:bg-gray-800'};
+        return El('button',{key:c.id,onClick:()=>c.active?onNav(c.id):trigger(),
+          className:`bg-white dark:bg-gray-900 rounded-2xl border border-gray-100 dark:border-gray-800 shadow-sm p-5 flex flex-col gap-3 text-left transition-all ${c.active?'hover:shadow-md active:scale-[0.98] cursor-pointer':'cursor-pointer opacity-70'}`},
+          El('div',{className:`${bgMap[c.id]} w-12 h-12 rounded-xl flex items-center justify-center ${colorMap[c.id]}`},
+            SvgIcon(c.icon,'w-6 h-6')
+          ),
+          El('div',null,
+            El('h3',{className:`font-bold text-base ${c.active?'text-gray-900 dark:text-white':'text-gray-500 dark:text-gray-600'}`},c.label),
+            El('p',{className:'text-sm text-gray-500 dark:text-gray-400 mt-0.5'},c.sub)
+          ),
+          c.active
+            ? El('div',{className:'flex items-center justify-between mt-auto'},
+                El('span',{className:'text-xs text-emerald-600 dark:text-emerald-400 bg-emerald-50 dark:bg-emerald-900/20 font-medium px-2 py-0.5 rounded-full'},c.badge+' ✓'),
+                El('span',{className:colorMap[c.id]},SvgIcon('chevronRight','w-4 h-4'))
+              )
+            : El('p',{className:'text-xs text-gray-400 dark:text-gray-600 mt-auto flex items-center gap-1'},
+                SvgIcon('clock','w-3 h-3'),'프로토타입 단계로, 추후 제공될 기능입니다'
+              )
+        );
+      })
+    ),
+    El('p',{className:'text-xs text-gray-300 dark:text-gray-700 text-center pt-2'},'똑디 AI v0.1 · 경상남도 제조·도소매 대표님을 위한 서비스'),
+    El('div',{className:'flex justify-center pt-1'},
+      El('button',{
+        onClick:()=>{
+          const a=document.createElement('a');
+          a.href=window.location.href;
+          a.download='ddokdi-ai.html';
+          // blob 방식으로 현재 페이지 HTML 저장
+          const blob=new Blob([document.documentElement.outerHTML],{type:'text/html;charset=utf-8'});
+          a.href=URL.createObjectURL(blob);
+          a.click();
+          URL.revokeObjectURL(a.href);
+        },
+        className:'flex items-center gap-1.5 text-xs text-gray-400 dark:text-gray-600 hover:text-indigo-500 dark:hover:text-indigo-400 transition-colors px-3 py-1.5 rounded-xl hover:bg-indigo-50 dark:hover:bg-indigo-900/20 border border-gray-200 dark:border-gray-800'
+      },
+        SvgIcon('download','w-3.5 h-3.5'),'HTML 파일 다운로드'
+      )
+    ),
+    El(Toast)
+  );
+}
+
+// ══════════════════════════════════════════════════
+//  똑디 패널
+// ══════════════════════════════════════════════════
+function DdokdiPanel({mode,msg,speechStatus,transcript,isSupported,onStart,onStop,onConfirm,onReEdit,isAside}){
+  const isListening=speechStatus==='listening';
+  const isProcessing=speechStatus==='processing';
+  return El('div',{className:`flex flex-col bg-white dark:bg-gray-900 ${isAside?'rounded-2xl border border-gray-100 dark:border-gray-800 shadow-sm h-full':''}`},
+    El('div',{className:'flex items-center gap-2 px-5 py-4 border-b border-gray-50 dark:border-gray-800'},
+      El('div',{className:'w-8 h-8 bg-indigo-600 rounded-xl flex items-center justify-center shrink-0'},
+        El('span',{className:'text-white font-bold text-sm'},'똑')
+      ),
+      El('div',null,
+        El('p',{className:'font-bold text-gray-900 dark:text-white text-base'},'똑디 AI'),
+        El('p',{className:'text-xs text-gray-400'},'대표님의 업무 파트너')
+      ),
+      El('div',{className:'ml-auto'},
+        El('span',{className:`inline-flex items-center gap-1 text-xs px-2 py-0.5 rounded-full ${isListening?'bg-red-50 text-red-500':isProcessing?'bg-amber-50 text-amber-600':'bg-emerald-50 dark:bg-emerald-900/20 text-emerald-600 dark:text-emerald-400'}`},
+          El('span',{className:`w-1.5 h-1.5 rounded-full ${isListening?'bg-red-500 animate-pulse':isProcessing?'bg-amber-400 animate-pulse':'bg-emerald-500'}`}),
+          isListening?'듣는 중':isProcessing?'처리 중':'대기'
+        )
+      )
+    ),
+    El('div',{className:'flex-1 px-5 py-4 space-y-3 overflow-y-auto'},
+      mode==='idle'&&!msg&&El('div',{className:'space-y-3 animate-fade-in'},
+        El('div',{className:'bg-indigo-50 dark:bg-indigo-900/30 rounded-2xl px-4 py-3'},
+          El('p',{className:'font-semibold text-indigo-800 dark:text-indigo-300 text-sm mb-1'},'대표님, 어떤 일을 도와드릴까요?'),
+          El('p',{className:'text-indigo-600 dark:text-indigo-400 text-sm'},'마이크 버튼을 누르고 말로 편하게 시켜주세요')
+        ),
+        El('div',{className:'bg-gray-50 dark:bg-gray-800 rounded-2xl px-4 py-3'},
+          El('p',{className:'text-xs text-gray-500 dark:text-gray-400 font-medium mb-2 flex items-center gap-1'},SvgIcon('filter','w-3 h-3'),'이렇게 말해보세요'),
+          ['"현대공업에 700개 단가 만오천원으로 해줘"','"현대정밀 500개 견적 넣어줘"','"삼성산업 볼밸브 200개 단가 3만원"'].map((ex,i)=>
+            El('p',{key:i,className:'text-xs text-gray-600 dark:text-gray-300 bg-white dark:bg-gray-700 rounded-xl px-3 py-2 border border-gray-100 dark:border-gray-600 mt-1.5'},ex)
+          )
+        )
+      ),
+      isListening&&El('div',{className:'animate-fade-in'},
+        El('div',{className:'bg-red-50 dark:bg-red-900/20 rounded-2xl px-4 py-3 border border-red-100 dark:border-red-900/40'},
+          El('p',{className:'text-red-600 dark:text-red-400 font-semibold text-sm mb-2 flex items-center gap-1.5'},
+            El('span',{className:'w-2 h-2 bg-red-500 rounded-full animate-pulse'}),'듣고 있어요…'
+          ),
+          transcript&&El('p',{className:'text-gray-700 dark:text-gray-300 text-sm bg-white dark:bg-gray-800 rounded-xl px-3 py-2 border border-gray-100 dark:border-gray-700 italic'},`"${transcript}"`)
+        )
+      ),
+      isProcessing&&!msg&&El('div',{className:'animate-fade-in'},
+        El('div',{className:'bg-amber-50 dark:bg-amber-900/20 rounded-2xl px-4 py-3 border border-amber-100 dark:border-amber-900/40'},
+          El('p',{className:'text-amber-700 dark:text-amber-400 font-semibold text-sm flex items-center gap-2'},
+            El('svg',{className:'animate-spin w-4 h-4 text-amber-500',viewBox:'0 0 24 24',fill:'none'},El('circle',{cx:12,cy:12,r:10,stroke:'currentColor',strokeWidth:3,strokeDasharray:'30 70'})),
+            '내용을 분석하고 있어요…'
+          ),
+          transcript&&El('p',{className:'text-gray-600 dark:text-gray-400 text-xs mt-1 italic'},`"${transcript}"`)
+        )
+      ),
+      msg&&El('div',{className:'animate-fade-in'},
+        El('div',{className:`rounded-2xl px-4 py-3 border ${msg.type==='confirm'?'bg-amber-50 dark:bg-amber-900/20 border-amber-100 dark:border-amber-900/40':msg.type==='success'?'bg-emerald-50 dark:bg-emerald-900/20 border-emerald-100 dark:border-emerald-900/40':msg.type==='error'?'bg-red-50 dark:bg-red-900/20 border-red-100 dark:border-red-900/40':'bg-indigo-50 dark:bg-indigo-900/20 border-indigo-100 dark:border-indigo-900/40'}`},
+          El('p',{className:`text-sm font-medium leading-relaxed whitespace-pre-line ${msg.type==='confirm'?'text-amber-800 dark:text-amber-300':msg.type==='success'?'text-emerald-800 dark:text-emerald-300':msg.type==='error'?'text-red-800 dark:text-red-300':'text-indigo-800 dark:text-indigo-300'}`},msg.text)
+        )
+      ),
+      mode==='confirming'&&onConfirm&&onReEdit&&El('div',{className:'animate-fade-in flex flex-col gap-2 pt-1'},
+        El('button',{onClick:onConfirm,className:'w-full bg-indigo-600 hover:bg-indigo-700 text-white font-bold py-3 rounded-2xl flex items-center justify-center gap-2 transition-all text-base shadow-sm active:scale-95'},
+          SvgIcon('check','w-5 h-5'),'맞아요, 저장할게요'
+        ),
+        El('button',{onClick:onReEdit,className:'w-full bg-white dark:bg-gray-800 hover:bg-gray-50 dark:hover:bg-gray-700 text-gray-700 dark:text-gray-300 font-semibold py-3 rounded-2xl flex items-center justify-center gap-2 border border-gray-200 dark:border-gray-700 transition-all text-base active:scale-95'},
+          SvgIcon('refresh','w-4 h-4'),'다시 수정할게요'
+        )
+      ),
+      !isSupported&&El('div',{className:'bg-gray-50 dark:bg-gray-800 rounded-2xl px-4 py-3 border border-gray-200 dark:border-gray-700'},
+        El('p',{className:'text-sm text-gray-600 dark:text-gray-400'},'⚠️ Chrome 브라우저에서 음성 인식이 가능합니다.')
+      )
+    ),
+    El('div',{className:'px-5 pb-6 pt-2'},
+      El('button',{
+        onClick:isListening?onStop:onStart,
+        disabled:isProcessing||!isSupported,
+        className:`w-full flex flex-col items-center justify-center gap-2 py-5 rounded-2xl font-bold text-lg transition-all active:scale-95 shadow-md ${isListening?'bg-red-500 hover:bg-red-600 text-white mic-pulse':isProcessing?'bg-amber-400 text-white cursor-not-allowed':!isSupported?'bg-gray-200 dark:bg-gray-700 text-gray-400 cursor-not-allowed':'bg-indigo-600 hover:bg-indigo-700 text-white'}`},
+        isListening?SvgIcon('micOff','w-8 h-8'):SvgIcon('mic','w-8 h-8'),
+        El('span',{className:'text-base'},isListening?'누르면 멈춰요':isProcessing?'분석 중…':'눌러서 말하기')
+      )
+    )
+  );
+}
+
+// ══════════════════════════════════════════════════
+//  견적서 페이지
+// ══════════════════════════════════════════════════
+function QuotePage(){
+  const[step,setStep]=useState('select');
+  const[doc,setDoc]=useState(null);
+  const[fileName,setFileName]=useState('');
+  const[mode,setMode]=useState('idle');
+  const[msg,setMsg]=useState(null);
+  const[mobileOpen,setMobileOpen]=useState(false);
+  const[isDrag,setIsDrag]=useState(false);
+  const[isUploading,setIsUploading]=useState(false);
+  const[confirmed,setConfirmed]=useState(false);
+
+  const handleSpeechResult=useCallback((text)=>{
+    const parsed=parseQuoteCmd(text);
+    const parts=[];
+    if(parsed.clientName)parts.push(`거래처: ${parsed.clientName}`);
+    if(parsed.qty)parts.push(`수량: ${fmtNum(parsed.qty)}개`);
+    if(parsed.unitPrice)parts.push(`단가: ${fmtCurrency(parsed.unitPrice)}`);
+    if(parts.length===0){setMsg({type:'error',text:'죄송해요, 내용을 못 알아들었어요.\n다시 말씀해 주세요.'});setMode('idle');return;}
+    setDoc(prev=>{
+      if(!prev)return prev;
+      let clientName=prev.clientName;
+      if(parsed.clientName)clientName=parsed.clientName;
+      const rows=prev.rows.map((r,i)=>{
+        const isTarget=i===0||(r.qty===0&&r.unitPrice===0&&i===prev.rows.findIndex(x=>x.qty===0&&x.unitPrice===0));
+        if(!isTarget)return r;
+        const nr={...r};const aiFields=[];
+        if(parsed.qty!==undefined){nr.qty=parsed.qty;aiFields.push('qty');}
+        if(parsed.unitPrice!==undefined){nr.unitPrice=parsed.unitPrice;aiFields.push('unitPrice');}
+        nr.amount=nr.qty*nr.unitPrice;
+        return{...nr,aiMod:aiFields.length>0,aiFields};
+      });
+      const total=rows.reduce((s,r)=>s+r.amount,0);
+      const vat=Math.round(total*0.1);
+      return{...prev,clientName,rows,totalAmount:total,vat,grandTotal:total+vat};
+    });
+    setMsg({type:'confirm',text:`대표님, 이렇게 채웠는데 맞나요?\n\n${parts.join('\n')}`});
+    setMode('confirming');setMobileOpen(true);
+  },[]);
+  const handleSpeechError=useCallback((err)=>{setMsg({type:'error',text:err});setMode('idle');},[]);
+  const speech=useSpeech(handleSpeechResult,handleSpeechError);
+  const handleConfirm=()=>{setMode('idle');setMsg({type:'success',text:'대표님, 저장됐습니다! 추가로 수정할 내용이 있으면 다시 말씀해주세요 😊'});setConfirmed(true);setTimeout(()=>{setMsg(null);setConfirmed(false);},3000);};
+  const handleReEdit=()=>{setDoc(prev=>prev?{...prev,rows:prev.rows.map(r=>({...r,aiMod:false,aiFields:[]}))}:prev);setMode('idle');setMsg({type:'info',text:'다시 말씀해주세요. 마이크를 눌러 명령해주세요!'});speech.reset();};
+  const handleFile=async(file)=>{if(!file)return;setIsUploading(true);setFileName(file.name);await new Promise(r=>setTimeout(r,800));setDoc({...JSON.parse(JSON.stringify(SAMPLE_QUOTE))});setIsUploading(false);setStep('preview');};
+  const updateRow=(id,field,val)=>{setDoc(prev=>{if(!prev)return prev;const rows=prev.rows.map(r=>{if(r.id!==id)return r;const nr={...r,[field]:val,aiMod:false,aiFields:[]};nr.amount=nr.qty*nr.unitPrice;return nr;});const total=rows.reduce((s,r)=>s+r.amount,0);const vat=Math.round(total*0.1);return{...prev,rows,totalAmount:total,vat,grandTotal:total+vat};});};
+  const addRow=()=>setDoc(prev=>prev?{...prev,rows:[...prev.rows,{id:`r${Date.now()}`,no:prev.rows.length+1,itemName:'',spec:'',qty:0,unitPrice:0,amount:0,note:'',aiMod:false,aiFields:[]}]}:prev);
+  const delRow=(id)=>setDoc(prev=>prev?{...prev,rows:prev.rows.filter(r=>r.id!==id).map((r,i)=>({...r,no:i+1}))}:prev);
+  const panelProps={mode,msg,speechStatus:speech.status,transcript:speech.transcript,isSupported:speech.isSupported,onStart:speech.start,onStop:speech.stop,onConfirm:handleConfirm,onReEdit:handleReEdit};
+
+  if(step==='select')return El('div',{className:'flex-1 flex items-start justify-center p-4 md:p-6'},
+    El('div',{className:'max-w-lg w-full space-y-5 animate-fade-in pt-4'},
+      El('div',null,
+        El('h2',{className:'text-2xl font-bold text-gray-900 dark:text-white'},'견적서 작성을 어떻게 시작할까요?'),
+        El('p',{className:'text-gray-500 dark:text-gray-400 mt-2'},'기존에 쓰시던 양식이 있으면 바로 올려주세요 😊')
+      ),
+      El('button',{onClick:()=>setStep('upload'),className:'w-full bg-white dark:bg-gray-900 border-2 border-indigo-500 dark:border-indigo-500 rounded-2xl p-6 text-left hover:bg-indigo-50 dark:hover:bg-indigo-900/20 active:scale-[0.98] transition-all shadow-sm'},
+        El('div',{className:'flex items-center gap-4'},
+          El('div',{className:'bg-indigo-100 dark:bg-indigo-900/40 p-3 rounded-xl text-indigo-600 dark:text-indigo-400'},SvgIcon('upload','w-7 h-7')),
+          El('div',null,
+            El('p',{className:'text-lg font-bold text-gray-900 dark:text-white'},'내 파일 업로드'),
+            El('p',{className:'text-gray-500 dark:text-gray-400 text-sm mt-0.5'},'기존 엑셀 견적서를 그대로 사용합니다'),
+            El('p',{className:'text-xs text-gray-400 dark:text-gray-600 mt-1'},'.xlsx / .xls / .csv 지원')
+          )
+        )
+      ),
+      El('button',{onClick:()=>{setDoc({...JSON.parse(JSON.stringify(SAMPLE_QUOTE))});setFileName('AI_기본양식.xlsx');setStep('preview');},
+        className:'w-full bg-white dark:bg-gray-900 border border-gray-200 dark:border-gray-700 rounded-2xl p-6 text-left hover:bg-gray-50 dark:hover:bg-gray-800 active:scale-[0.98] transition-all shadow-sm'},
+        El('div',{className:'flex items-center gap-4'},
+          El('div',{className:'bg-amber-50 dark:bg-amber-900/20 p-3 rounded-xl text-amber-500 dark:text-amber-400'},SvgIcon('sparkles','w-7 h-7')),
+          El('div',null,
+            El('p',{className:'text-lg font-bold text-gray-900 dark:text-white'},'AI 기본 양식 사용'),
+            El('p',{className:'text-gray-500 dark:text-gray-400 text-sm mt-0.5'},'똑디 AI가 준비한 표준 양식으로 시작합니다'),
+            El('p',{className:'text-xs text-emerald-600 dark:text-emerald-400 mt-1'},'빠른 체험용 추천')
+          )
+        )
+      )
+    )
+  );
+
+  if(step==='upload')return El('div',{className:'flex-1 flex items-start justify-center p-4 md:p-6'},
+    El('div',{className:'max-w-lg w-full space-y-5 animate-fade-in pt-4'},
+      El('div',null,
+        El('h2',{className:'text-2xl font-bold text-gray-900 dark:text-white'},'견적서 파일을 올려주세요'),
+        El('p',{className:'text-gray-500 dark:text-gray-400 mt-2'},'엑셀 파일을 끌어다 놓거나 버튼을 눌러주세요')
+      ),
+      El('div',{
+        onDragOver:(e)=>{e.preventDefault();setIsDrag(true);},
+        onDragLeave:()=>setIsDrag(false),
+        onDrop:(e)=>{e.preventDefault();setIsDrag(false);const f=e.dataTransfer.files[0];if(f)handleFile(f);},
+        className:`border-2 border-dashed rounded-2xl p-10 text-center transition-all ${isDrag?'border-indigo-500 bg-indigo-50 dark:bg-indigo-900/20':'border-gray-200 dark:border-gray-700 bg-gray-50 dark:bg-gray-800/50 hover:border-indigo-300 dark:hover:border-indigo-600'}`},
+        isUploading
+          ? El('div',{className:'space-y-3'},
+              El('div',{className:'w-12 h-12 mx-auto rounded-xl bg-indigo-100 dark:bg-indigo-900/40 flex items-center justify-center'},
+                El('svg',{className:'animate-spin w-7 h-7 text-indigo-600 dark:text-indigo-400',viewBox:'0 0 24 24',fill:'none'},El('circle',{cx:12,cy:12,r:10,stroke:'currentColor',strokeWidth:3,strokeDasharray:'30 70'}))
+              ),
+              El('p',{className:'font-semibold text-indigo-600 dark:text-indigo-400'},'파일 분석 중…')
+            )
+          : El('div',null,
+              El('div',{className:'w-14 h-14 mx-auto rounded-2xl bg-indigo-100 dark:bg-indigo-900/40 flex items-center justify-center mb-4 text-indigo-600 dark:text-indigo-400'},SvgIcon('fileSpread','w-8 h-8')),
+              El('p',{className:'font-semibold text-gray-700 dark:text-gray-300 text-lg'},'여기에 파일을 끌어다 놓으세요'),
+              El('p',{className:'text-gray-400 text-sm mt-1'},'.xlsx, .xls, .csv 형식 지원'),
+              El('label',{className:'mt-5 inline-block bg-indigo-600 hover:bg-indigo-700 text-white font-bold px-6 py-3 rounded-xl cursor-pointer transition-colors active:scale-95 shadow-sm'},
+                '파일 선택하기',El('input',{type:'file',accept:'.xlsx,.xls,.csv',className:'hidden',onChange:(e)=>{const f=e.target.files?.[0];if(f)handleFile(f);}})
+              )
+            )
+      ),
+      El('div',{className:'text-center'},
+        El('span',{className:'text-gray-400 dark:text-gray-600 text-sm'},'파일이 없으신가요?'),
+        El('button',{onClick:()=>{setDoc({...JSON.parse(JSON.stringify(SAMPLE_QUOTE))});setFileName('샘플견적서.xlsx');setStep('preview');},className:'ml-2 text-indigo-600 dark:text-indigo-400 text-sm font-semibold hover:underline'},'샘플로 체험해보기 →')
+      )
+    )
+  );
+
+  return El('div',{className:'flex-1 flex gap-4 p-4 md:p-6 overflow-hidden'},
+    El('div',{className:'flex-1 overflow-y-auto pb-28 md:pb-4 space-y-4 animate-fade-in'},
+      El('div',{className:'flex items-center justify-between gap-3'},
+        El('div',{className:'flex items-center gap-2 min-w-0'},
+          El('div',{className:'text-emerald-500 dark:text-emerald-400 shrink-0'},SvgIcon('fileSpread','w-5 h-5')),
+          El('span',{className:'text-sm text-gray-600 dark:text-gray-400 font-medium truncate'},fileName||'견적서')
+        ),
+        confirmed&&El('span',{className:'flex items-center gap-1 text-xs text-emerald-600 dark:text-emerald-400 bg-emerald-50 dark:bg-emerald-900/20 px-3 py-1 rounded-full shrink-0 animate-fade-in'},SvgIcon('check','w-3 h-3'),' 저장됨')
+      ),
+      doc?.rows?.some(r=>r.aiMod)&&El('div',{className:'bg-amber-50 dark:bg-amber-900/20 border border-amber-200 dark:border-amber-900/40 rounded-xl px-4 py-3 flex items-start gap-2 animate-fade-in'},
+        El('div',{className:'text-amber-500 mt-0.5'},SvgIcon('sparkles','w-4 h-4')),
+        El('div',null,
+          El('p',{className:'text-amber-800 dark:text-amber-300 font-semibold text-sm'},'똑디 AI가 채운 항목'),
+          El('p',{className:'text-amber-700 dark:text-amber-400 text-xs mt-0.5'},'노란색으로 표시된 셀이 음성 명령으로 채워진 항목입니다.')
+        )
+      ),
+      doc&&El('div',{className:'bg-white dark:bg-gray-900 rounded-2xl border border-gray-100 dark:border-gray-800 shadow-sm p-4 overflow-x-auto'},
+        El('div',{className:'grid grid-cols-2 gap-2 mb-4 text-sm'},
+          El('div',{className:'space-y-1'},
+            El('div',{className:'flex gap-2'},El('span',{className:'text-gray-400 w-20 shrink-0'},'문서번호'),El('span',{className:'font-medium text-gray-700 dark:text-gray-300'},doc.docNo)),
+            El('div',{className:'flex gap-2 items-center'},El('span',{className:'text-gray-400 w-20 shrink-0'},'거래처'),
+              El('span',{className:`font-semibold text-base px-2 py-0.5 rounded-lg ${doc.clientName?'text-indigo-700 dark:text-indigo-400 bg-indigo-50 dark:bg-indigo-900/30':'text-gray-400 bg-gray-50 dark:bg-gray-800'}`},doc.clientName||'(미입력)')
+            )
+          ),
+          El('div',{className:'space-y-1 text-right'},
+            El('div',{className:'flex gap-2 justify-end'},El('span',{className:'text-gray-400 w-20 shrink-0 text-right'},'발행일'),El('span',{className:'font-medium text-gray-700 dark:text-gray-300'},doc.issueDate)),
+            El('div',{className:'flex gap-2 justify-end'},El('span',{className:'text-gray-400 w-20 shrink-0 text-right'},'유효기간'),El('span',{className:'font-medium text-gray-700 dark:text-gray-300'},doc.validUntil))
+          )
+        ),
+        El('div',{className:'rounded-xl border border-gray-200 dark:border-gray-700 overflow-hidden'},
+          El('table',{className:'w-full text-sm border-collapse'},
+            El('thead',null,
+              El('tr',{className:'bg-gray-50 dark:bg-gray-800 border-b border-gray-200 dark:border-gray-700'},
+                ['No','품목명','규격','수량','단가','금액','비고',''].map((hd,i)=>
+                  El('th',{key:i,className:`px-2 py-2.5 text-left text-gray-500 dark:text-gray-400 font-semibold text-xs ${i===2||i===6?'hidden sm:table-cell':''} ${i===3||i===4||i===5?'text-right':''}`},hd)
+                )
+              )
+            ),
+            El('tbody',null,
+              doc.rows.map(row=>El('tr',{key:row.id,className:row.aiMod?'bg-amber-50/50 dark:bg-amber-900/10':'hover:bg-gray-50/80 dark:hover:bg-gray-800/50'},
+                El('td',{className:'px-2 py-2 border-b border-gray-100 dark:border-gray-800 text-gray-400 text-xs'},row.no),
+                El('td',{className:`px-2 py-2 border-b border-gray-100 dark:border-gray-800 ${row.aiMod&&row.aiFields.includes('itemName')?'bg-amber-50 dark:bg-amber-900/20':''}`},
+                  El('input',{type:'text',value:row.itemName,onChange:e=>updateRow(row.id,'itemName',e.target.value),placeholder:'품목명',className:`w-full bg-transparent outline-none text-sm focus:ring-1 focus:ring-indigo-300 rounded px-1 dark:text-gray-200 ${row.aiMod&&row.aiFields.includes('itemName')?'font-semibold text-amber-700 dark:text-amber-400':''}`})
+                ),
+                El('td',{className:'px-2 py-2 border-b border-gray-100 dark:border-gray-800 hidden sm:table-cell'},
+                  El('input',{type:'text',value:row.spec,onChange:e=>updateRow(row.id,'spec',e.target.value),placeholder:'규격',className:'w-full bg-transparent outline-none text-sm text-gray-700 dark:text-gray-300 px-1'})
+                ),
+                El('td',{className:`px-2 py-2 border-b border-gray-100 dark:border-gray-800 text-right ${row.aiMod&&row.aiFields.includes('qty')?'bg-amber-50 dark:bg-amber-900/20':''}`},
+                  El('input',{type:'number',value:row.qty||'',onChange:e=>updateRow(row.id,'qty',parseFloat(e.target.value)||0),placeholder:'0',className:`w-16 bg-transparent outline-none text-sm text-right focus:ring-1 focus:ring-indigo-300 rounded px-1 dark:text-gray-200 ${row.aiMod&&row.aiFields.includes('qty')?'font-semibold text-amber-700 dark:text-amber-400':''}`})
+                ),
+                El('td',{className:`px-2 py-2 border-b border-gray-100 dark:border-gray-800 text-right ${row.aiMod&&row.aiFields.includes('unitPrice')?'bg-amber-50 dark:bg-amber-900/20':''}`},
+                  El('input',{type:'number',value:row.unitPrice||'',onChange:e=>updateRow(row.id,'unitPrice',parseFloat(e.target.value)||0),placeholder:'0',className:`w-20 bg-transparent outline-none text-sm text-right focus:ring-1 focus:ring-indigo-300 rounded px-1 dark:text-gray-200 ${row.aiMod&&row.aiFields.includes('unitPrice')?'font-semibold text-amber-700 dark:text-amber-400':''}`})
+                ),
+                El('td',{className:'px-2 py-2 border-b border-gray-100 dark:border-gray-800 text-right'},
+                  El('span',{className:`text-sm ${row.aiMod?'font-semibold text-amber-700 dark:text-amber-400':'text-gray-700 dark:text-gray-300'}`},row.amount>0?fmtCurrency(row.amount):'-')
+                ),
+                El('td',{className:'px-2 py-2 border-b border-gray-100 dark:border-gray-800 hidden sm:table-cell'},
+                  El('input',{type:'text',value:row.note,onChange:e=>updateRow(row.id,'note',e.target.value),placeholder:'비고',className:'w-full bg-transparent outline-none text-sm text-gray-600 dark:text-gray-400 px-1'})
+                ),
+                El('td',{className:'px-2 py-2 border-b border-gray-100 dark:border-gray-800'},
+                  El('button',{onClick:()=>delRow(row.id),className:'text-gray-300 dark:text-gray-600 hover:text-red-400 transition-colors p-1'},SvgIcon('trash','w-3.5 h-3.5'))
+                )
+              ))
+            )
+          )
+        ),
+        El('button',{onClick:addRow,className:'mt-2 flex items-center gap-1.5 text-sm text-indigo-600 dark:text-indigo-400 hover:text-indigo-800 px-2 py-1.5 rounded-xl hover:bg-indigo-50 dark:hover:bg-indigo-900/20 transition-colors'},SvgIcon('plus','w-4 h-4'),'품목 추가'),
+        El('div',{className:'mt-4 ml-auto max-w-xs space-y-1.5'},
+          El('div',{className:'flex justify-between text-sm text-gray-600 dark:text-gray-400'},El('span',null,'공급가액'),El('span',{className:'font-medium'},fmtCurrency(doc.totalAmount))),
+          El('div',{className:'flex justify-between text-sm text-gray-600 dark:text-gray-400'},El('span',null,'부가세 (10%)'),El('span',{className:'font-medium'},fmtCurrency(doc.vat))),
+          El('div',{className:'flex justify-between border-t border-gray-200 dark:border-gray-700 pt-2'},El('span',{className:'font-bold text-gray-900 dark:text-white'},'합계'),El('span',{className:'font-bold text-indigo-600 dark:text-indigo-400 text-base'},fmtCurrency(doc.grandTotal)))
+        )
+      ),
+      El('div',{className:'fixed bottom-4 left-1/2 -translate-x-1/2 z-30 md:hidden'},
+        El('button',{onClick:()=>setMobileOpen(true),className:'bg-indigo-600 hover:bg-indigo-700 text-white font-bold px-6 py-4 rounded-2xl shadow-xl flex items-center gap-2 text-base active:scale-95 transition-all'},
+          SvgIcon('mic','w-5 h-5'),'똑디에게 말하기'
+        )
+      )
+    ),
+    El('div',{className:'hidden md:flex w-80 lg:w-96 shrink-0 flex-col'},El(DdokdiPanel,{...panelProps,isAside:true})),
+    mobileOpen&&El('div',{className:'fixed inset-0 z-40 md:hidden'},
+      El('div',{className:'absolute inset-0 bg-black/30',onClick:()=>setMobileOpen(false)}),
+      El('div',{className:'absolute bottom-0 left-0 right-0 animate-slide-up max-h-[80vh] flex flex-col bg-white dark:bg-gray-900 rounded-t-3xl'},
+        El('div',{className:'flex justify-center pt-3 pb-1'},El('div',{className:'w-10 h-1 bg-gray-200 dark:bg-gray-700 rounded-full'})),
+        El('div',{className:'flex justify-end px-4'},El('button',{onClick:()=>setMobileOpen(false),className:'text-gray-400 p-2 rounded-xl'},SvgIcon('xCircle','w-5 h-5'))),
+        El('div',{className:'flex-1 overflow-y-auto'},El(DdokdiPanel,{...panelProps,isAside:false}))
+      )
+    )
+  );
+}
+
+// ══════════════════════════════════════════════════
+//  스케줄 관리 페이지
+// ══════════════════════════════════════════════════
+const INDUSTRIES=[{v:'manufacturing',l:'제조업',icon:'factory'},{v:'wholesale',l:'도매업',icon:'package'},{v:'retail',l:'소매업',icon:'tag'},{v:'construction',l:'건설/설비업',icon:'wrench'},{v:'other',l:'기타',icon:'settings'}];
+const MACHINES=['CNC 선반','CNC 밀링','프레스','용접기','사출성형기','레이저 절단기','연삭기','포장기','기타'];
+const CLIENT_OPTS=[{v:1,l:'1~3개'},{v:4,l:'4~10개'},{v:11,l:'11~30개'},{v:31,l:'31개 이상'}];
+
+function SchedulePage(){
+  const[profile,setProfile]=useLS('ddokdi-sch-profile',{industry:'manufacturing',machine:'',machineCustom:'',clientCount:1,done:false});
+  const[result,setResult]=useState(null);
+  const[showSetup,setShowSetup]=useState(!profile.done);
+  if(showSetup||!profile.done)return El(SchSetup,{profile,onSave:(p)=>{setProfile(p);setShowSetup(false);}});
+  if(result)return El(SchResult,{result,onReset:()=>setResult(null),onEditProfile:()=>setShowSetup(true)});
+  return El(SchInput,{profile,onCalc:(item)=>{
+    const today=new Date();today.setHours(0,0,0,0);
+    const due=new Date(item.dueDate);due.setHours(0,0,0,0);
+    const reqDays=Math.ceil(item.processHours/8);
+    const estDate=addWorkingDays(today,reqDays);
+    const slack=Math.floor((due-estDate)/(1000*60*60*24));
+    const risk=slack>=5?'low':slack>=1?'medium':'high';
+    const advMap={
+      low:`대표님, ${due.getMonth()+1}월 ${due.getDate()}일 납기까지 ${slack}일 여유 있습니다. 여유롭게 진행하셔도 됩니다 😊`,
+      medium:`대표님, ${due.getMonth()+1}월 ${due.getDate()}일 납기까지 ${slack}일 남았습니다. 중간 점검을 해보시는 게 좋겠어요!`,
+      high:'대표님, 납기가 빠듯합니다! 공정 속도를 높이거나 거래처에 미리 연락해두세요 🚨',
+    };
+    setResult({...item,estDate:estDate.toISOString().split('T')[0],risk,slack:Math.max(slack,0),advice:advMap[risk]});
+  },onEditProfile:()=>setShowSetup(true)});
+}
+
+function SchSetup({profile,onSave}){
+  const[ind,setInd]=useState(profile.industry);
+  const[machine,setMachine]=useState(profile.machine);
+  const[machineCustom,setMachineCustom]=useState(profile.machineCustom||'');
+  const[cc,setCc]=useState(profile.clientCount);
+  return El('div',{className:'max-w-lg mx-auto p-4 md:p-6 space-y-6 animate-fade-in'},
+    El('div',null,
+      El('h2',{className:'text-2xl font-bold text-gray-900 dark:text-white'},'기본 정보 설정'),
+      El('p',{className:'text-gray-500 dark:text-gray-400 mt-1'},'처음 한 번만 설정하면 다음부터는 바로 쓸 수 있어요 😊')
+    ),
+    El('div',null,
+      El('label',{className:'flex items-center gap-2 text-base font-bold text-gray-800 dark:text-gray-200 mb-3'},SvgIcon('package','w-4 h-4 text-indigo-500'),'업종 선택'),
+      El('div',{className:'grid grid-cols-2 sm:grid-cols-3 gap-2'},
+        INDUSTRIES.map(o=>El('button',{key:o.v,onClick:()=>setInd(o.v),className:`py-3 px-4 rounded-xl border-2 text-left transition-all flex items-center gap-2 ${ind===o.v?'border-indigo-500 bg-indigo-50 dark:bg-indigo-900/30 text-indigo-700 dark:text-indigo-300':'border-gray-100 dark:border-gray-700 bg-white dark:bg-gray-800 text-gray-600 dark:text-gray-400 hover:border-gray-200'}`},
+          El('span',{className:ind===o.v?'text-indigo-600 dark:text-indigo-400':'text-gray-400'},SvgIcon(o.icon,'w-4 h-4')),
+          El('span',{className:'text-sm font-semibold'},o.l)
+        ))
+      )
+    ),
+    ind==='manufacturing'&&El('div',null,
+      El('label',{className:'flex items-center gap-2 text-base font-bold text-gray-800 dark:text-gray-200 mb-3'},SvgIcon('wrench','w-4 h-4 text-amber-500'),'주요 설비/기계'),
+      El('div',{className:'grid grid-cols-2 gap-2'},
+        MACHINES.map(m=>El('button',{key:m,onClick:()=>setMachine(m),className:`py-2.5 px-3 rounded-xl border-2 text-sm transition-all text-left ${machine===m?'border-amber-400 bg-amber-50 dark:bg-amber-900/20 text-amber-700 dark:text-amber-400 font-semibold':'border-gray-100 dark:border-gray-700 bg-white dark:bg-gray-800 text-gray-600 dark:text-gray-400 hover:border-gray-200'}`},m))
+      ),
+      // 기타 선택 시 직접 입력창
+      machine==='기타'&&El('div',{className:'mt-2'},
+        El('input',{
+          type:'text',
+          value:machineCustom,
+          onChange:e=>setMachineCustom(e.target.value),
+          placeholder:'사용 중인 설비/기계명을 직접 입력해주세요',
+          className:'w-full border-2 border-amber-300 dark:border-amber-700 rounded-xl px-4 py-3 text-sm outline-none focus:border-amber-400 dark:focus:border-amber-500 bg-white dark:bg-gray-800 text-gray-800 dark:text-gray-200 transition-colors'
+        })
+      )
+    ),
+    El('div',null,
+      El('label',{className:'flex items-center gap-2 text-base font-bold text-gray-800 dark:text-gray-200 mb-3'},SvgIcon('users','w-4 h-4 text-emerald-500'),'주 거래처 수'),
+      El('div',{className:'grid grid-cols-2 gap-2'},
+        CLIENT_OPTS.map(o=>El('button',{key:o.v,onClick:()=>setCc(o.v),className:`py-3 px-4 rounded-xl border-2 text-sm transition-all ${cc===o.v?'border-emerald-500 bg-emerald-50 dark:bg-emerald-900/20 text-emerald-700 dark:text-emerald-400 font-semibold':'border-gray-100 dark:border-gray-700 bg-white dark:bg-gray-800 text-gray-600 dark:text-gray-400 hover:border-gray-200'}`},o.l))
+      )
+    ),
+    El('button',{
+      onClick:()=>onSave({industry:ind,machine:machine==='기타'&&machineCustom?machineCustom:machine,machineCustom,clientCount:cc,done:true}),
+      className:'w-full bg-indigo-600 hover:bg-indigo-700 text-white font-bold py-4 rounded-2xl text-lg transition-all active:scale-95 shadow-sm'
+    },'설정 완료 →')
+  );
+}
+
+function SchInput({profile,onCalc,onEditProfile}){
+  const{trigger,Toast}=useToast();
+  const[itemName,setItemName]=useState('');
+  const[qty,setQty]=useState('');
+  const[hours,setHours]=useState('');
+  const[unit,setUnit]=useState('시간');
+  const[due,setDue]=useState('');
+  const[errs,setErrs]=useState({});
+  const ind=INDUSTRIES.find(o=>o.v===profile.industry);
+  const toHours=v=>unit==='일'?v*8:unit==='주'?v*40:v;
+  const validate=()=>{const e={};if(!itemName.trim())e.itemName='품목명을 입력해주세요';if(!qty||parseInt(qty)<=0)e.qty='수량을 입력해주세요';if(!hours||parseFloat(hours)<=0)e.hours='소요시간을 입력해주세요';if(!due)e.due='납기일을 선택해주세요';setErrs(e);return Object.keys(e).length===0;};
+  const inputCls=(k)=>`w-full border-2 rounded-xl px-4 py-3 text-base outline-none transition-colors bg-white dark:bg-gray-800 text-gray-900 dark:text-white ${errs[k]?'border-red-300 dark:border-red-700':'border-gray-200 dark:border-gray-700 focus:border-indigo-400 dark:focus:border-indigo-500'}`;
+  return El('div',{className:'max-w-lg mx-auto p-4 md:p-6 space-y-5 animate-fade-in pb-24'},
+    El('div',{className:'flex items-center justify-between bg-indigo-50 dark:bg-indigo-900/30 rounded-xl px-4 py-3'},
+      El('div',{className:'flex items-center gap-2'},
+        El('span',{className:'text-indigo-600 dark:text-indigo-400'},SvgIcon(ind?.icon||'package','w-5 h-5')),
+        El('div',null,
+          El('p',{className:'text-sm font-semibold text-indigo-800 dark:text-indigo-300'},ind?.l),
+          profile.machine&&El('p',{className:'text-xs text-indigo-600 dark:text-indigo-400'},profile.machine)
+        )
+      ),
+      El('button',{onClick:onEditProfile,className:'text-xs text-indigo-500 dark:text-indigo-400 hover:text-indigo-700 underline'},'수정')
+    ),
+    El('div',null,El('h2',{className:'text-2xl font-bold text-gray-900 dark:text-white'},'소요시간 계산'),El('p',{className:'text-gray-500 dark:text-gray-400 mt-1'},'납기일에 맞는지 바로 확인해드릴게요')),
+    El('div',null,El('label',{className:'block text-sm font-bold text-gray-700 dark:text-gray-300 mb-2'},'품목명 *'),El('input',{type:'text',value:itemName,onChange:e=>setItemName(e.target.value),placeholder:'예: SUS304 플랜지 50개',className:inputCls('itemName')}),errs.itemName&&El('p',{className:'text-red-500 text-xs mt-1'},errs.itemName)),
+    El('div',null,El('label',{className:'block text-sm font-bold text-gray-700 dark:text-gray-300 mb-2'},'생산 수량 *'),El('input',{type:'number',value:qty,onChange:e=>setQty(e.target.value),placeholder:'예: 500',min:1,className:inputCls('qty')}),errs.qty&&El('p',{className:'text-red-500 text-xs mt-1'},errs.qty)),
+    El('div',null,
+      El('label',{className:'block text-sm font-bold text-gray-700 dark:text-gray-300 mb-2'},'공정 소요시간 *'),
+      El('div',{className:'flex gap-2'},
+        El('input',{type:'number',value:hours,onChange:e=>setHours(e.target.value),placeholder:'예: 24',min:0.5,step:0.5,className:inputCls('hours')+' flex-1'}),
+        El('div',{className:'flex rounded-xl border-2 border-gray-200 dark:border-gray-700 overflow-hidden'},
+          ['시간','일','주'].map(u=>El('button',{key:u,onClick:()=>setUnit(u),className:`px-3 py-2 text-sm font-semibold transition-colors ${unit===u?'bg-indigo-600 text-white':'bg-white dark:bg-gray-800 text-gray-600 dark:text-gray-400 hover:bg-gray-50 dark:hover:bg-gray-700'}`},u))
+        )
+      ),
+      errs.hours&&El('p',{className:'text-red-500 text-xs mt-1'},errs.hours)
+    ),
+    El('div',null,
+      El('label',{className:'flex items-center gap-1.5 text-sm font-bold text-gray-700 dark:text-gray-300 mb-2'},SvgIcon('calendar','w-4 h-4 text-indigo-500'),'희망 납기일 *'),
+      El('input',{type:'date',value:due,onChange:e=>setDue(e.target.value),min:new Date().toISOString().split('T')[0],className:inputCls('due')}),
+      errs.due&&El('p',{className:'text-red-500 text-xs mt-1'},errs.due)
+    ),
+    El('button',{onClick:()=>{if(validate())onCalc({itemName:itemName.trim(),quantity:parseInt(qty),processHours:toHours(parseFloat(hours)),dueDate:due});},className:'w-full bg-indigo-600 hover:bg-indigo-700 text-white font-bold py-4 rounded-2xl text-lg transition-all active:scale-95 shadow-sm flex items-center justify-center gap-2'},
+      SvgIcon('clock','w-5 h-5'),'납기일 계산하기'
+    ),
+    El('div',{className:'bg-gray-50 dark:bg-gray-800 rounded-xl p-4 space-y-2'},
+      El('p',{className:'text-sm font-semibold text-gray-500 dark:text-gray-400'},'추가 기능 (준비 중)'),
+      ['캘린더 연동','이메일 알림 연동'].map(f=>El('button',{key:f,onClick:trigger,className:'flex items-center gap-2 text-sm text-gray-400 dark:text-gray-600 hover:text-gray-500 transition-colors w-full text-left'},
+        SvgIcon('clock','w-3.5 h-3.5'),El('span',null,f),El('span',{className:'text-xs text-gray-300 dark:text-gray-700 ml-auto'},'추후 제공')
+      ))
+    ),
+    El(Toast)
+  );
+}
+
+function SchResult({result,onReset}){
+  const rMap={
+    low:{card:'border-emerald-200 dark:border-emerald-900/40 bg-emerald-50 dark:bg-emerald-900/20',text:'text-emerald-700 dark:text-emerald-400',bar:'bg-emerald-500',icon:'checkCircle',label:'낮음'},
+    medium:{card:'border-amber-200 dark:border-amber-900/40 bg-amber-50 dark:bg-amber-900/20',text:'text-amber-700 dark:text-amber-400',bar:'bg-amber-400',icon:'clock',label:'보통'},
+    high:{card:'border-red-200 dark:border-red-900/40 bg-red-50 dark:bg-red-900/20',text:'text-red-700 dark:text-red-400',bar:'bg-red-500',icon:'alertTri',label:'높음'},
+  };
+  const r=rMap[result.risk];
+  const today=new Date(),due=new Date(result.dueDate),est=new Date(result.estDate);
+  const totalMs=due-today,estMs=est-today;
+  const pct=Math.min(100,Math.max(0,Math.round((estMs/Math.max(1,totalMs))*100)));
+  return El('div',{className:'max-w-lg mx-auto p-4 md:p-6 space-y-4 animate-fade-in pb-20'},
+    El('div',null,El('h2',{className:'text-2xl font-bold text-gray-900 dark:text-white'},'일정 분석 결과'),El('p',{className:'text-gray-500 dark:text-gray-400 mt-1'},`${result.itemName} · ${fmtNum(result.quantity)}개`)),
+    El('div',{className:`rounded-2xl border-2 ${r.card} p-5 space-y-3`},
+      El('div',{className:'flex items-center gap-2'},
+        El('span',{className:r.text},SvgIcon(r.icon,'w-6 h-6')),
+        El('span',{className:`text-lg font-bold ${r.text}`},`위험도: ${r.label}`)
+      ),
+      El('div',{className:'grid grid-cols-2 gap-3'},
+        El('div',{className:'bg-white dark:bg-gray-800 rounded-xl p-3'},El('p',{className:'text-xs text-gray-500 mb-1'},'예상 완료일'),El('p',{className:`font-bold text-base ${r.text}`},formatDateKo(result.estDate))),
+        El('div',{className:'bg-white dark:bg-gray-800 rounded-xl p-3'},El('p',{className:'text-xs text-gray-500 mb-1'},'희망 납기일'),El('p',{className:'font-bold text-base text-gray-800 dark:text-gray-200'},formatDateKo(result.dueDate)))
+      ),
+      El('div',{className:'bg-white dark:bg-gray-800 rounded-xl p-3'},
+        El('div',{className:'flex justify-between items-center mb-2'},
+          El('p',{className:'text-xs text-gray-500'},'여유일수'),
+          El('p',{className:`font-bold text-lg ${r.text}`},result.risk==='high'?'⚠️ 부족':`+${result.slack}일`)
+        ),
+        El('div',{className:'w-full bg-gray-100 dark:bg-gray-700 rounded-full h-4 overflow-hidden'},
+          El('div',{className:`${r.bar} h-4 rounded-full transition-all duration-700`,style:{width:`${pct}%`}})
+        ),
+        El('div',{className:'flex justify-between text-xs text-gray-400 mt-1'},El('span',null,'오늘'),El('span',null,'납기일'))
+      )
+    ),
+    El('div',{className:'bg-white dark:bg-gray-900 rounded-2xl border border-gray-100 dark:border-gray-800 shadow-sm p-5'},
+      El('h3',{className:'font-bold text-gray-800 dark:text-gray-200 mb-4 text-base flex items-center gap-2'},SvgIcon('calendar','w-4 h-4 text-indigo-500'),'일정 타임라인'),
+      El('div',{className:'space-y-3'},
+        [
+          {label:'작업 시작',color:'bg-indigo-500',desc:'오늘부터 시작'},
+          {label:'공정 소요',color:'bg-amber-400',desc:`약 ${Math.ceil(result.processHours/8)}근무일 (${result.processHours}시간)`},
+          {label:'예상 완료',color:result.risk==='high'?'bg-red-500':'bg-emerald-500',desc:formatDateKo(result.estDate)},
+          {label:'납기 마감',color:'bg-gray-400',desc:formatDateKo(result.dueDate)},
+        ].map((s,i,arr)=>El('div',{key:s.label,className:'flex gap-4'},
+          El('div',{className:'flex flex-col items-center'},El('div',{className:`w-3 h-3 rounded-full ${s.color} mt-1`}),i<arr.length-1&&El('div',{className:'w-0.5 h-8 bg-gray-200 dark:bg-gray-700 mt-1'})),
+          El('div',{className:'pb-1'},El('p',{className:'text-sm font-semibold text-gray-700 dark:text-gray-300'},s.label),El('p',{className:'text-xs text-gray-500 dark:text-gray-400'},s.desc))
+        ))
+      )
+    ),
+    result.advice&&El('div',{className:'bg-indigo-50 dark:bg-indigo-900/30 border border-indigo-100 dark:border-indigo-900/40 rounded-2xl p-4 flex items-start gap-3'},
+      El('div',{className:'w-8 h-8 bg-indigo-600 rounded-xl flex items-center justify-center shrink-0'},El('span',{className:'text-white font-bold text-sm'},'똑')),
+      El('p',{className:'text-indigo-800 dark:text-indigo-300 text-sm leading-relaxed font-medium'},result.advice)
+    ),
+    El('button',{onClick:onReset,className:'w-full bg-indigo-600 hover:bg-indigo-700 text-white font-bold py-4 rounded-2xl text-base transition-all active:scale-95 flex items-center justify-center gap-2'},
+      SvgIcon('refresh','w-5 h-5'),'다시 계산하기'
+    )
+  );
+}
+
+// ══════════════════════════════════════════════════
+//  인사이트 페이지 — 3단계 온보딩
+// ══════════════════════════════════════════════════
+const INTEREST_CATEGORIES=[
+  {id:'steel',label:'철강류',sub:'철근, 철판, H형강 등',icon:'package'},
+  {id:'alum',label:'알루미늄 원석',sub:'알루미늄 판재, 봉재 등',icon:'filter'},
+  {id:'copper',label:'구리 및 전선 원자재',sub:'전기동, 황동, 전선 등',icon:'trendUp'},
+  {id:'plastic',label:'합성수지/플라스틱 원료',sub:'PP, PE, ABS 등',icon:'package'},
+  {id:'shipyard',label:'조선 기자재 부품',sub:'용접재, 파이프, 밸브 등',icon:'wrench'},
+  {id:'auto',label:'자동차 부품 가공 소식',sub:'프레스, 주조, 도장 등',icon:'settings'},
+];
+
+function InsightPage(){
+  const[profile,setProfile]=useLS('ddokdi-ins-profile',{step:1,categories:[],customCategory:'',alertType:'daily',done:false});
+  if(!profile.done){
+    if(profile.step===1)return El(InsStep1,{profile,onNext:(cats,custom)=>setProfile(p=>({...p,step:2,categories:cats,customCategory:custom}))});
+    if(profile.step===2)return El(InsStep2,{profile,onNext:(alertType)=>setProfile(p=>({...p,step:3,alertType,done:true}))});
+  }
+  return El(InsDashboard,{profile,onReset:()=>setProfile({step:1,categories:[],customCategory:'',alertType:'daily',done:false})});
+}
+
+function InsStep1({profile,onNext}){
+  const[selected,setSelected]=useState(profile.categories||[]);
+  const[custom,setCustom]=useState(profile.customCategory||'');
+  const toggle=(id)=>setSelected(p=>p.includes(id)?p.filter(x=>x!==id):[...p,id]);
+  return El('div',{className:'max-w-lg mx-auto p-4 md:p-6 space-y-6 animate-fade-in'},
+    El('div',null,
+      El('div',{className:'flex items-center gap-2 mb-1'},
+        El('span',{className:'text-xs bg-indigo-100 dark:bg-indigo-900/40 text-indigo-600 dark:text-indigo-400 px-2 py-0.5 rounded-full font-semibold'},'1 / 2'),
+      ),
+      El('h2',{className:'text-2xl font-bold text-gray-900 dark:text-white'},'주요 관심 분야 선택'),
+      El('p',{className:'text-gray-500 dark:text-gray-400 mt-1 text-sm'},'가장 눈여겨보는 자재나 관심 있는 산업 업종을 선택해주세요')
+    ),
+    El('div',{className:'space-y-2'},
+      INTEREST_CATEGORIES.map(cat=>El('button',{key:cat.id,onClick:()=>toggle(cat.id),
+        className:`w-full flex items-center gap-3 p-4 rounded-xl border-2 text-left transition-all ${selected.includes(cat.id)?'border-indigo-500 bg-indigo-50 dark:bg-indigo-900/30':'border-gray-100 dark:border-gray-700 bg-white dark:bg-gray-800 hover:border-gray-200 dark:hover:border-gray-600'}`},
+        El('div',{className:`p-2 rounded-lg ${selected.includes(cat.id)?'bg-indigo-100 dark:bg-indigo-900/50 text-indigo-600 dark:text-indigo-400':'bg-gray-100 dark:bg-gray-700 text-gray-400 dark:text-gray-500'}`},
+          SvgIcon(cat.icon,'w-4 h-4')
+        ),
+        El('div',{className:'flex-1'},
+          El('p',{className:`text-sm font-bold ${selected.includes(cat.id)?'text-indigo-800 dark:text-indigo-300':'text-gray-800 dark:text-gray-200'}`},cat.label),
+          El('p',{className:'text-xs text-gray-400 dark:text-gray-500 mt-0.5'},cat.sub)
+        ),
+        selected.includes(cat.id)&&El('span',{className:'text-indigo-500 dark:text-indigo-400 shrink-0'},SvgIcon('check','w-4 h-4'))
+      ))
+    ),
+    // 직접 입력
+    El('div',null,
+      El('label',{className:'block text-sm font-bold text-gray-700 dark:text-gray-300 mb-2'},'또는 직접 추가'),
+      El('input',{
+        type:'text',
+        value:custom,
+        onChange:e=>setCustom(e.target.value),
+        placeholder:'관심 자재나 업종을 직접 입력해주세요 (예: 스테인레스, 태양광 부품)',
+        className:'w-full border-2 border-gray-200 dark:border-gray-700 rounded-xl px-4 py-3 text-sm outline-none focus:border-indigo-400 dark:focus:border-indigo-500 bg-white dark:bg-gray-800 text-gray-900 dark:text-white transition-colors'
+      })
+    ),
+    El('button',{
+      onClick:()=>{if(selected.length===0&&!custom.trim()){alert('최소 1개 이상 선택하거나 직접 입력해주세요.');return;}onNext(selected,custom.trim());},
+      className:'w-full bg-indigo-600 hover:bg-indigo-700 text-white font-bold py-4 rounded-2xl text-lg transition-all active:scale-95 shadow-sm flex items-center justify-center gap-2'
+    },
+      '다음 단계로',SvgIcon('chevronRight','w-5 h-5')
+    )
+  );
+}
+
+function InsStep2({profile,onNext}){
+  const[alertType,setAlertType]=useState(profile.alertType||'daily');
+  const opts=[
+    {v:'daily',icon:'bell',title:'매일 아침 받아볼게요',sub:'오전 8시에 시장 변동 요약을 보내드려요'},
+    {v:'on-demand',icon:'filter',title:'필요할 때만 볼게요',sub:'대시보드에서 직접 확인할게요'},
+  ];
+  return El('div',{className:'max-w-lg mx-auto p-4 md:p-6 space-y-6 animate-fade-in'},
+    El('div',null,
+      El('div',{className:'flex items-center gap-2 mb-1'},
+        El('span',{className:'text-xs bg-indigo-100 dark:bg-indigo-900/40 text-indigo-600 dark:text-indigo-400 px-2 py-0.5 rounded-full font-semibold'},'2 / 2'),
+      ),
+      El('h2',{className:'text-2xl font-bold text-gray-900 dark:text-white'},'알림 수신 설정'),
+      El('p',{className:'text-gray-500 dark:text-gray-400 mt-1 text-sm'},'시장 정보를 어떻게 받아보시겠어요?')
+    ),
+    El('div',{className:'space-y-3'},
+      opts.map(o=>El('button',{key:o.v,onClick:()=>setAlertType(o.v),
+        className:`w-full flex items-center gap-4 p-5 rounded-2xl border-2 text-left transition-all ${alertType===o.v?'border-indigo-500 bg-indigo-50 dark:bg-indigo-900/30':'border-gray-100 dark:border-gray-700 bg-white dark:bg-gray-800 hover:border-gray-200 dark:hover:border-gray-600'}`},
+        El('div',{className:`p-3 rounded-xl ${alertType===o.v?'bg-indigo-100 dark:bg-indigo-900/50 text-indigo-600 dark:text-indigo-400':'bg-gray-100 dark:bg-gray-700 text-gray-400'}`},
+          SvgIcon(o.icon,'w-6 h-6')
+        ),
+        El('div',{className:'flex-1'},
+          El('p',{className:`font-bold text-base ${alertType===o.v?'text-indigo-800 dark:text-indigo-300':'text-gray-800 dark:text-gray-200'}`},o.title),
+          El('p',{className:'text-sm text-gray-500 dark:text-gray-400 mt-0.5'},o.sub)
+        ),
+        alertType===o.v&&El('span',{className:'text-indigo-500 dark:text-indigo-400'},SvgIcon('check','w-5 h-5'))
+      ))
+    ),
+    El('div',{className:'bg-amber-50 dark:bg-amber-900/20 border border-amber-100 dark:border-amber-900/40 rounded-xl px-4 py-3'},
+      El('p',{className:'text-xs text-amber-700 dark:text-amber-400 flex items-start gap-2'},
+        SvgIcon('clock','w-3.5 h-3.5 mt-0.5 shrink-0'),
+        '알림 기능은 실제 서비스 출시 후 제공됩니다. 현재는 대시보드에서 직접 확인하실 수 있어요.'
+      )
+    ),
+    El('button',{
+      onClick:()=>onNext(alertType),
+      className:'w-full bg-indigo-600 hover:bg-indigo-700 text-white font-bold py-4 rounded-2xl text-lg transition-all active:scale-95 shadow-sm flex items-center justify-center gap-2'
+    },
+      '대표님만을 위한 레이더 보기',SvgIcon('trendUp','w-5 h-5')
+    )
+  );
+}
+
+function InsDashboard({profile,onReset}){
+  const selCats=INTEREST_CATEGORIES.filter(c=>profile.categories?.includes(c.id));
+  return El('div',{className:'max-w-2xl mx-auto p-4 md:p-6 space-y-6 pb-24 md:pb-8 animate-fade-in'},
+    // 헤더
+    El('div',{className:'flex items-start justify-between gap-3'},
+      El('div',null,
+        El('h2',{className:'text-xl font-bold text-gray-900 dark:text-white'},'대표님 맞춤 시장 레이더'),
+        El('p',{className:'text-sm text-gray-400 dark:text-gray-500 mt-0.5'},'정밀 크롤링 경제 정보 · 기준 2025-07-28 08:00'),
+        selCats.length>0&&El('div',{className:'flex flex-wrap gap-1.5 mt-2'},
+          selCats.map(c=>El('span',{key:c.id,className:'inline-flex items-center gap-1 text-xs bg-indigo-50 dark:bg-indigo-900/30 text-indigo-600 dark:text-indigo-400 px-2 py-0.5 rounded-full'},
+            SvgIcon(c.icon,'w-3 h-3'),c.label
+          )),
+          profile.customCategory&&El('span',{className:'inline-flex items-center gap-1 text-xs bg-amber-50 dark:bg-amber-900/20 text-amber-600 dark:text-amber-400 px-2 py-0.5 rounded-full'},
+            SvgIcon('tag','w-3 h-3'),profile.customCategory
+          )
+        )
+      ),
+      El('button',{onClick:onReset,className:'p-2.5 rounded-xl bg-gray-100 dark:bg-gray-800 text-gray-400 dark:text-gray-500 hover:text-gray-600 dark:hover:text-gray-300 transition-colors shrink-0',title:'설정 변경'},
+        SvgIcon('settings','w-4 h-4')
+      )
+    ),
+
+    // ── 1. 가격 변동 예측
+    El('section',null,
+      El('div',{className:'flex items-center justify-between mb-3'},
+        El('h3',{className:'text-base font-bold text-gray-800 dark:text-gray-200 flex items-center gap-2'},
+          SvgIcon('trendUp','w-4 h-4 text-amber-500'),'물건 가격 변동 예측'
+        ),
+        El('span',{className:'text-xs text-emerald-600 dark:text-emerald-400 bg-emerald-50 dark:bg-emerald-900/20 px-2 py-0.5 rounded-full font-medium'},'실시간 업데이트 예정')
+      ),
+      El('div',{className:'grid grid-cols-1 sm:grid-cols-2 gap-3'},PRICES.map(p=>El(PriceCard,{key:p.id,item:p})))
+    ),
+
+    // ── 2. 업계 뉴스 (크롤링 예정)
+    El('section',null,
+      El('div',{className:'flex items-center justify-between mb-3'},
+        El('h3',{className:'text-base font-bold text-gray-800 dark:text-gray-200 flex items-center gap-2'},
+          SvgIcon('newspaper','w-4 h-4 text-indigo-500'),'업계 뉴스'
+        ),
+        El('span',{className:'text-xs text-gray-400 dark:text-gray-600'},'네이버 뉴스 크롤링 예정')
+      ),
+      El('div',{className:'bg-white dark:bg-gray-900 rounded-2xl border border-gray-100 dark:border-gray-800 shadow-sm overflow-hidden divide-y divide-gray-50 dark:divide-gray-800'},
+        NEWS.map(n=>El('div',{key:n.id,className:'flex items-start gap-3 p-4 hover:bg-gray-50 dark:hover:bg-gray-800/50 transition-colors cursor-pointer'},
+          El('div',{className:'flex-1 min-w-0'},
+            El('p',{className:'text-sm font-semibold text-gray-800 dark:text-gray-200 line-clamp-2'},n.title),
+            El('p',{className:'text-xs text-gray-400 mt-1'},`${n.src} · ${n.date}`)
+          ),
+          El('span',{className:'text-xs text-indigo-500 dark:text-indigo-400 bg-indigo-50 dark:bg-indigo-900/30 px-2 py-0.5 rounded-full shrink-0 mt-0.5'},n.cat)
+        ))
+      )
+    ),
+
+    // ── 3. 유튜브 (크롤링 예정)
+    El('section',null,
+      El('div',{className:'flex items-center justify-between mb-3'},
+        El('h3',{className:'text-base font-bold text-gray-800 dark:text-gray-200 flex items-center gap-2'},
+          El('svg',{className:'w-4 h-4 text-red-500',viewBox:'0 0 24 24',fill:'currentColor'},El('path',{d:'M23.498 6.186a3.016 3.016 0 0 0-2.122-2.136C19.505 3.545 12 3.545 12 3.545s-7.505 0-9.377.505A3.017 3.017 0 0 0 .502 6.186C0 8.07 0 12 0 12s0 3.93.502 5.814a3.016 3.016 0 0 0 2.122 2.136c1.871.505 9.376.505 9.376.505s7.505 0 9.377-.505a3.015 3.015 0 0 0 2.122-2.136C24 15.93 24 12 24 12s0-3.93-.502-5.814zM9.545 15.568V8.432L15.818 12l-6.273 3.568z'})),
+          '관련 영상'
+        ),
+        El('span',{className:'text-xs text-gray-400 dark:text-gray-600'},'YouTube 크롤링 예정')
+      ),
+      El('div',{className:'grid grid-cols-1 sm:grid-cols-3 gap-3'},
+        YOUTUBE.map(yt=>El('div',{key:yt.id,className:'bg-white dark:bg-gray-900 rounded-2xl border border-gray-100 dark:border-gray-800 shadow-sm overflow-hidden hover:shadow-md transition-all cursor-pointer'},
+          El('div',{className:'bg-gradient-to-br from-indigo-100 to-indigo-200 dark:from-indigo-900/40 dark:to-indigo-900/20 aspect-video flex items-center justify-center'},
+            El('div',{className:'w-12 h-12 bg-red-600 rounded-full flex items-center justify-center shadow-lg'},
+              El('div',{className:'w-0 h-0 border-l-[16px] border-l-white border-t-[10px] border-t-transparent border-b-[10px] border-b-transparent ml-1'})
+            )
+          ),
+          El('div',{className:'p-3'},
+            El('p',{className:'text-xs font-bold text-gray-800 dark:text-gray-200 line-clamp-2'},yt.title),
+            El('p',{className:'text-xs text-gray-400 mt-1'},yt.ch),
+            El('p',{className:'text-xs text-gray-400'},'조회수 '+yt.views+' · '+yt.date)
+          )
+        ))
+      )
+    ),
+
+    // ── 4. 경상남도 정책/지원사업 (공공데이터 크롤링 예정)
+    El('section',null,
+      El('div',{className:'flex items-center justify-between mb-3'},
+        El('h3',{className:'text-base font-bold text-gray-800 dark:text-gray-200 flex items-center gap-2'},
+          SvgIcon('mapPin','w-4 h-4 text-emerald-500'),'경상남도 정책 · 지원사업'
+        ),
+        El('span',{className:'text-xs text-gray-400 dark:text-gray-600'},'경남 공공데이터 크롤링 예정')
+      ),
+      El('div',{className:'space-y-3'},
+        POLICIES.map(p=>El('div',{key:p.id,className:'bg-white dark:bg-gray-900 rounded-2xl border border-gray-100 dark:border-gray-800 shadow-sm p-4 hover:shadow-md transition-all cursor-pointer'},
+          El('div',{className:'flex items-start justify-between gap-3'},
+            El('div',{className:'flex-1 min-w-0'},
+              El('div',{className:'flex items-center gap-2 mb-1'},
+                p.isNew&&El('span',{className:'text-xs bg-red-500 text-white px-2 py-0.5 rounded-full font-semibold shrink-0'},'NEW'),
+                El('p',{className:'text-sm font-bold text-gray-800 dark:text-gray-200'},p.title)
+              ),
+              El('p',{className:'text-xs text-gray-500 dark:text-gray-400'},p.dept),
+              El('div',{className:'flex items-center gap-3 mt-2 text-xs text-gray-400'},
+                El('span',null,'~'+p.end),
+                El('span',{className:'font-semibold text-emerald-600 dark:text-emerald-400'},p.budget)
+              ),
+              El('div',{className:'flex flex-wrap gap-1 mt-2'},
+                p.tags.map(t=>El('span',{key:t,className:'inline-flex items-center gap-0.5 text-xs text-indigo-600 dark:text-indigo-400 bg-indigo-50 dark:bg-indigo-900/30 px-2 py-0.5 rounded-full'},
+                  SvgIcon('tag','w-2.5 h-2.5'),t
+                ))
+              )
+            ),
+            El('span',{className:'text-gray-300 dark:text-gray-600 shrink-0'},SvgIcon('exLink','w-4 h-4'))
+          )
+        ))
+      ),
+      El('p',{className:'text-xs text-gray-400 dark:text-gray-600 text-center mt-3'},'※ 현재는 더미 데이터입니다. 실제 서비스에서는 경상남도 공식 새소식 게시판 및 공공데이터와 연동됩니다.')
+    )
+  );
+}
+
+function PriceCard({item}){
+  const[show,setShow]=useState(false);
+  const colorMap={up:'#ef4444',down:'#3b82f6',stable:'#6366f1'};
+  const trendMap={
+    up:{icon:'trendUp',color:'text-red-500',bg:'bg-red-50 dark:bg-red-900/20',sign:'+'},
+    down:{icon:'trendDown',color:'text-blue-500',bg:'bg-blue-50 dark:bg-blue-900/20',sign:''},
+    stable:{icon:'minus',color:'text-gray-500',bg:'bg-gray-100 dark:bg-gray-800',sign:''},
+  };
+  const t=trendMap[item.trend];
+  return El('div',{onClick:()=>setShow(!show),className:'bg-white dark:bg-gray-900 rounded-2xl border border-gray-100 dark:border-gray-800 shadow-sm p-4 cursor-pointer hover:shadow-md transition-all'},
+    El('div',{className:'flex items-start justify-between mb-2'},
+      El('div',null,El('p',{className:'font-bold text-gray-900 dark:text-white text-base'},item.name),El('p',{className:'text-xs text-gray-400'},`단위: ${item.unit}`)),
+      El('span',{className:`flex items-center gap-1 text-xs font-bold px-2 py-1 rounded-lg ${t.color} ${t.bg}`},
+        SvgIcon(t.icon,'w-3.5 h-3.5'),`${t.sign}${item.change}%`
+      )
+    ),
+    El('p',{className:'text-2xl font-bold text-gray-900 dark:text-white mb-2'},fmtCurrency(item.price)),
+    El(MiniChart,{pts:item.pts,color:colorMap[item.trend],ht:70}),
+    show&&El('div',{className:'mt-3 pt-3 border-t border-gray-100 dark:border-gray-800 animate-fade-in'},
+      El('div',{className:'flex items-start gap-2'},
+        El('span',{className:'text-amber-500 shrink-0'},SvgIcon('filter','w-3.5 h-3.5 mt-0.5')),
+        El('p',{className:'text-xs text-gray-600 dark:text-gray-400 leading-relaxed'},item.pred)
+      ),
+      El('p',{className:'text-xs text-gray-400 dark:text-gray-600 mt-1.5'},'※ AI 예측 데이터로, 참고용으로 사용해주세요.')
+    ),
+    El('p',{className:'text-xs text-gray-400 mt-2 text-center'},show?'▲ 접기':'▼ 예측 보기')
+  );
+}
+
+// ══════════════════════════════════════════════════
+//  기타 페이지
+// ══════════════════════════════════════════════════
+function EtcPage(){
+  const{trigger,Toast}=useToast();
+  const feats=[
+    {icon:'note',title:'메모',desc:'현장에서 빠르게 메모하고 나중에 문서로 변환'},
+    {icon:'mail',title:'이메일 연동',desc:'작성한 문서를 거래처에 바로 이메일로 발송'},
+    {icon:'settings',title:'기타 설정',desc:'거래처 관리, 품목 즐겨찾기, 알림 설정'},
+  ];
+  return El('div',{className:'max-w-lg mx-auto p-4 md:p-6 space-y-5 animate-fade-in'},
+    El('div',null,El('h2',{className:'text-2xl font-bold text-gray-900 dark:text-white'},'기타 기능'),El('p',{className:'text-gray-500 dark:text-gray-400 mt-1'},'곧 추가될 기능들을 미리 확인해보세요')),
+    El('div',{className:'space-y-3'},
+      feats.map(f=>El('button',{key:f.title,onClick:trigger,className:'w-full bg-white dark:bg-gray-900 rounded-2xl border border-gray-100 dark:border-gray-800 shadow-sm p-5 text-left hover:bg-gray-50 dark:hover:bg-gray-800 transition-all active:scale-[0.98]'},
+        El('div',{className:'flex items-center gap-4'},
+          El('div',{className:'bg-gray-100 dark:bg-gray-800 p-3 rounded-xl text-gray-500 dark:text-gray-400'},SvgIcon(f.icon,'w-6 h-6')),
+          El('div',null,El('p',{className:'font-bold text-gray-700 dark:text-gray-300 text-base'},f.title),El('p',{className:'text-sm text-gray-400 mt-0.5'},f.desc))
+        ),
+        El('p',{className:'text-xs text-gray-400 dark:text-gray-600 mt-3 flex items-center gap-1'},SvgIcon('clock','w-3 h-3'),'프로토타입 단계로, 추후 제공될 기능입니다')
+      ))
+    ),
+    El('div',{className:'bg-indigo-50 dark:bg-indigo-900/30 rounded-2xl p-5 text-center'},
+      El('p',{className:'text-indigo-700 dark:text-indigo-300 font-semibold text-sm'},'원하시는 기능이 있으신가요?'),
+      El('p',{className:'text-indigo-600 dark:text-indigo-400 text-xs mt-1'},'대표님의 의견이 똑디 AI를 더 똑똑하게 만들어요'),
+      El('button',{onClick:trigger,className:'mt-3 bg-indigo-600 text-white text-sm font-semibold px-5 py-2.5 rounded-xl hover:bg-indigo-700 transition-colors active:scale-95'},'기능 제안하기 (준비 중)')
+    ),
+    El(Toast)
+  );
+}
+
+// ══════════════════════════════════════════════════
+//  메인 App
+// ══════════════════════════════════════════════════
+function App(){
+  const[page,setPage]=useState('home');
+  const[dark,setDark]=useLS('ddokdi-dark',false);
+  const{trigger,Toast}=useToast();
+
+  // 다크모드 클래스 적용
+  useEffect(()=>{
+    if(dark){document.documentElement.classList.add('dark');}
+    else{document.documentElement.classList.remove('dark');}
+  },[dark]);
+
+  const nav=(p)=>{
+    if(['order','process','report'].includes(p)){trigger();return;}
+    setPage(p);window.scrollTo({top:0,behavior:'smooth'});
+  };
+  const pages={
+    home:El(HomePage,{onNav:nav}),
+    quote:El(QuotePage),
+    schedule:El(SchedulePage),
+    insight:El(InsightPage),
+    etc:El(EtcPage),
+  };
+  return El('div',{className:'min-h-screen bg-gray-50 dark:bg-gray-950 flex flex-col transition-colors duration-300'},
+    El(Header,{page,onBack:()=>nav('home'),dark,onToggleDark:()=>setDark(d=>!d)}),
+    El('div',{className:'flex-1 flex flex-col overflow-hidden'},pages[page]||El(HomePage,{onNav:nav})),
+    El(Toast)
+  );
+}
+
+const root=ReactDOM.createRoot(document.getElementById('root'));
+root.render(React.createElement(App));
+</script>
+<script src="https://www.genspark.ai/sandbox_inspect.js"></script><script defer="" src="https://static.cloudflareinsights.com/beacon.min.js/v833ccba57c9e4d2798f2e76cebdd09a11778172276447" integrity="sha512-57MDmcccJXYtNnH+ZiBwzC4jb2rvgVCEokYN+L/nLlmO8rfYT/gIpW2A569iJ/3b+0UEasghjuZH/ma3wIs/EQ==" data-cf-beacon="{&quot;version&quot;:&quot;2024.11.0&quot;,&quot;token&quot;:&quot;4edd5f8ec12a48cfa682ab8261b80a79&quot;,&quot;server_timing&quot;:{&quot;name&quot;:{&quot;cfCacheStatus&quot;:true,&quot;cfEdge&quot;:true,&quot;cfExtPri&quot;:true,&quot;cfL4&quot;:true,&quot;cfOrigin&quot;:true,&quot;cfSpeedBrain&quot;:true},&quot;location_startswith&quot;:null}}" crossorigin="anonymous"></script>
+
+
+</body></html>
